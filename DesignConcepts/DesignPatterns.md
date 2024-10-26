@@ -14,7 +14,6 @@
 
 # Unity 常用设计模式
 
-在 Unity 游戏开发中，设计模式（Design Patterns）能够帮助优化代码结构、提高复用性和可维护性。以下是 Unity 中常用的设计模式及其应用场景。
 
 ## 1. 单例模式（Singleton）
 
