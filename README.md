@@ -1,4 +1,5 @@
 
-## Unity Component
+## Design Concepts
 
-- [Camera](Camera.md)
+- [Programming Paradigms](Design Concepts/Programming Paradigms.md)
+## Unity Component
