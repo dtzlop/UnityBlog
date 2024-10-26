@@ -1,5 +1,6 @@
 
 ## Design Concepts
 
-- [Programming Paradigms](Design Concepts/Programming Paradigms.md)
+ 
+- [编程范式](Design Concepts/Programming Paradigms.md)
 ## Unity Component
