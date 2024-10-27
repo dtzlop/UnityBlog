@@ -25,13 +25,13 @@
 ### 示例代码
 
 `csharp
-// Model: Player Model
+
 public class PlayerModel
 {
     public int Health { get; set; } = 100;
 }
 
-// View: Health Display
+
 public class HealthView : MonoBehaviour
 {
     public Text healthText;
@@ -42,7 +42,7 @@ public class HealthView : MonoBehaviour
     }
 }
 
-// Controller: Game Controller
+
 public class GameController : MonoBehaviour
 {
     private PlayerModel playerModel;
@@ -92,19 +92,19 @@ public class GameController : MonoBehaviour
 ### 示例代码
 
 `csharp
-// Model: Player Model
+
 public class PlayerModel
 {
     public int Health { get; set; } = 100;
 }
 
-// View Interface: Health View
+
 public interface IHealthView
 {
     void UpdateHealthDisplay(int health);
 }
 
-// View: Health Display
+
 public class HealthView : MonoBehaviour, IHealthView
 {
     public Text healthText;
@@ -115,7 +115,7 @@ public class HealthView : MonoBehaviour, IHealthView
     }
 }
 
-// Presenter: Game Presenter
+
 public class GamePresenter
 {
     private PlayerModel playerModel;
