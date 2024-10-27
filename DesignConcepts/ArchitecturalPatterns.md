@@ -24,7 +24,7 @@
 
 ### 示例代码
 
-```csharp
+`csharp
 // Model: Player Model
 public class PlayerModel
 {
@@ -61,7 +61,7 @@ public class GameController : MonoBehaviour
         playerModel.Health -= damage;
         healthView.UpdateHealthDisplay(playerModel.Health);
     }
-}
+}`
 
 
 
@@ -91,7 +91,7 @@ public class GameController : MonoBehaviour
 
 ### 示例代码
 
-```csharp
+`csharp
 // Model: Player Model
 public class PlayerModel
 {
@@ -138,4 +138,4 @@ public class GamePresenter
     {
         healthView.UpdateHealthDisplay(playerModel.Health);
     }
-}
+}`
