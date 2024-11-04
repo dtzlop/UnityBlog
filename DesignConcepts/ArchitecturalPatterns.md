@@ -34,7 +34,7 @@ public class PlayerModel {
         Score += points;
     }
 }
-
+```
 
 
 ### 2. 视图（View）
@@ -55,7 +55,7 @@ public class PlayerView : MonoBehaviour {
         scoreText.text = $"Score: {score}";
     }
 }
-
+```
 
 
 ### 3. 控制器（Controller）
@@ -88,7 +88,8 @@ public class PlayerController : MonoBehaviour {
         view.UpdateView(model.Health, model.Score);
     }
 }
-优势
-分离关注：MVC 明确分离数据、用户界面和控制逻辑，促进代码的组织和可读性。
-可重用性：模型、视图和控制器可以独立开发和测试，增强代码的重用性。
-可维护性：变更某一部分（如用户界面）不会影响其他部分，便于维护和扩展。
+```
+### 优势
+1.分离关注：MVC 明确分离数据、用户界面和控制逻辑，促进代码的组织和可读性。
+2.可重用性：模型、视图和控制器可以独立开发和测试，增强代码的重用性。
+3.可维护性：变更某一部分（如用户界面）不会影响其他部分，便于维护和扩展。
