@@ -14,7 +14,7 @@
 
 模型类负责管理游戏状态，例如玩家的生命值和得分。
 
-```csharp
+`csharp
 public class PlayerModel
 {
     // 玩家生命值，默认为100
@@ -104,4 +104,5 @@ public class GameController : MonoBehaviour
         playerModel.AddScore(points); // 更新模型得分
         UpdateUI(); // 更新 UI 显示
     }
-}```
+}
+`
