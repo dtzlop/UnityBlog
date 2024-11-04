@@ -27,7 +27,7 @@
 
 模型类用于存储和管理游戏状态。例如，一个玩家的模型可以包含生命值、得分、位置等信息。
 
-```csharp
+`
 public class PlayerModel
 {
     public int Health { get; set; } = 100;
@@ -47,8 +47,8 @@ public class PlayerModel
 2. 创建视图（View）
 视图类负责更新用户界面。可以通过 Unity 的 UI 组件实现，视图会根据模型的数据变化来更新显示。
 
-csharp
-复制代码
+
+
 public class HealthView : MonoBehaviour
 {
     public Text healthText;
@@ -72,7 +72,7 @@ public class ScoreView : MonoBehaviour
 控制器类处理用户输入并管理模型和视图之间的交互。
 
 csharp
-复制代码
+
 public class GameController : MonoBehaviour
 {
     private PlayerModel playerModel;
@@ -106,7 +106,7 @@ public class GameController : MonoBehaviour
         UpdateUI();
     }
 }
-
+`
 
 ### 2. MVP 模式（Model-View-Presenter）
 
