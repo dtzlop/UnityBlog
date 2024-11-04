@@ -36,7 +36,7 @@ public class PlayerModel
     {
         Score += points;
     }
-}
+}`
 2. 创建视图（View）
 视图类负责更新 UI。可以通过 Unity 的 UI 组件实现。
 
@@ -105,4 +105,4 @@ public class GameController : MonoBehaviour
         UpdateUI();  更新 UI 显示
     }
 }
-`
+
