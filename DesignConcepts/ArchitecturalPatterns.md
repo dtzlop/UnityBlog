@@ -36,8 +36,9 @@ public class PlayerModel
     {
         Score += points;
     }
-}`
-2. 创建视图（View）
+}
+```
+#### 2. 创建视图（View）
 视图类负责更新 UI。可以通过 Unity 的 UI 组件实现。
 
 csharp
@@ -63,7 +64,9 @@ public class ScoreView : MonoBehaviour
         scoreText.text = "Score: " + score;  更新文本内容
     }
 }
-3. 创建控制器（Controller）
+```
+```
+#### 3. 创建控制器（Controller）
 控制器类负责处理用户输入并管理模型与视图的交互。
 
 csharp
@@ -107,7 +110,7 @@ public class GameController : MonoBehaviour
 }
 
 
-```
+
 ## Unity 中的 MVP 模式总结
 
 ### 1. MVP 模式概述
@@ -147,7 +150,9 @@ public class PlayerModel
         Score += points;
     }
 }
-2. 创建视图（View）
+
+```
+### 2. 创建视图（View）
 视图接口负责定义视图需要实现的方法，具体视图类将实现这些方法。
 
 csharp
@@ -181,7 +186,9 @@ public class PlayerView : MonoBehaviour, IPlayerView
         scoreText.text = "Score: " + score; // 更新文本内容
     }
 }
-3. 创建呈现者（Presenter）
+```
+```
+### 3. 创建呈现者（Presenter）
 呈现者类处理业务逻辑并更新视图。
 
 csharp
@@ -220,4 +227,5 @@ public class PlayerPresenter
         UpdateUI(); // 更新 UI 显示
     }
 }
+
 
