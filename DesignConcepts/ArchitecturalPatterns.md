@@ -41,7 +41,7 @@ public class PlayerModel
 #### 2. 创建视图（View）
 视图类负责更新 UI。可以通过 Unity 的 UI 组件实现。
 
-csharp
+```csharp
 
 public class HealthView : MonoBehaviour
 {
@@ -69,7 +69,7 @@ public class ScoreView : MonoBehaviour
 #### 3. 创建控制器（Controller）
 控制器类负责处理用户输入并管理模型与视图的交互。
 
-csharp
+```csharp
 
 public class GameController : MonoBehaviour
 {
@@ -155,7 +155,7 @@ public class PlayerModel
 ### 2. 创建视图（View）
 视图接口负责定义视图需要实现的方法，具体视图类将实现这些方法。
 
-csharp
+```csharp
 
 public interface IPlayerView
 {
@@ -167,7 +167,7 @@ public interface IPlayerView
 }
 然后创建具体的视图类：
 
-csharp
+```csharp
 
 public class PlayerView : MonoBehaviour, IPlayerView
 {
@@ -191,7 +191,7 @@ public class PlayerView : MonoBehaviour, IPlayerView
 ### 3. 创建呈现者（Presenter）
 呈现者类处理业务逻辑并更新视图。
 
-csharp
+```csharp
 
 public class PlayerPresenter
 {
