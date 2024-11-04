@@ -95,3 +95,112 @@ public class PlayerController : MonoBehaviour {
 - **可重用性：模型、视图和控制器可以独立开发和测试，增强代码的重用性。**
 
 - **可维护性：变更某一部分（如用户界面）不会影响其他部分，便于维护和扩展。**
+
+
+
+# MVP（Model-View-Presenter）设计模式
+
+## 概述
+
+MVP 是一种软件架构模式，旨在分离用户界面逻辑与业务逻辑。MVP 模式通常用于 GUI 应用程序，特别是在需要保持界面响应性和可测试性的情况下。与 MVC 类似，MVP 也将应用程序分为三个主要组件：模型、视图和呈现者。
+
+## 组件详解
+
+### 1. 模型（Model）
+
+模型与 MVC 中的模型类似，负责管理应用程序的数据和业务逻辑。
+
+- **数据管理**：负责数据的 CRUD 操作。
+- **业务逻辑**：实现应用程序的核心业务规则。
+
+**示例**：
+
+```csharp
+public class PlayerModel {
+    public int Health { get; set; }
+    public int Score { get; set; }
+
+    public PlayerModel() {
+        Health = 100;
+        Score = 0;
+    }
+
+    public void TakeDamage(int amount) {
+        Health -= amount;
+    }
+
+    public void AddScore(int points) {
+        Score += points;
+    }
+}
+```
+2. 视图（View）
+视图负责展示模型数据，但在 MVP 中，视图通常更为被动。它通过接口与呈现者进行通信，不直接处理业务逻辑。
+
+数据展示：将数据以用户友好的方式呈现。
+用户输入：将用户的输入传递给呈现者。
+示例：
+
+```csharp
+复制代码
+public interface IPlayerView {
+    void UpdateView(int health, int score);
+    void SetPresenter(PlayerPresenter presenter);
+}
+
+public class PlayerView : MonoBehaviour, IPlayerView {
+    public Text healthText;
+    public Text scoreText;
+    private PlayerPresenter presenter;
+
+    public void UpdateView(int health, int score) {
+        healthText.text = $"Health: {health}";
+        scoreText.text = $"Score: {score}";
+    }
+
+    public void SetPresenter(PlayerPresenter presenter) {
+        this.presenter = presenter;
+    }
+
+    // 可以添加用户输入处理
+}
+```
+3. 呈现者（Presenter）
+呈现者是 MVP 模式中的核心组件，负责处理所有业务逻辑。它接收来自视图的用户输入，更新模型，并更新视图。
+
+用户输入处理：从视图获取输入，更新模型。
+更新视图：在模型状态变化后，通知视图更新。
+示例：
+
+```csharp
+复制代码
+public class PlayerPresenter {
+    private IPlayerView view;
+    private PlayerModel model;
+
+    public PlayerPresenter(IPlayerView view) {
+        this.view = view;
+        this.model = new PlayerModel();
+        this.view.SetPresenter(this);
+        UpdateView();
+    }
+
+    public void TakeDamage(int amount) {
+        model.TakeDamage(amount);
+        UpdateView();
+    }
+
+    public void AddScore(int points) {
+        model.AddScore(points);
+        UpdateView();
+    }
+
+    private void UpdateView() {
+        view.UpdateView(model.Health, model.Score);
+    }
+}
+```
+优势
+清晰的分离：MVP 明确分离视图和业务逻辑，增强代码可测试性。
+可测试性：可以轻松地对呈现者进行单元测试，因为它不依赖于具体的视图实现。
+灵活性：视图可以独立于业务逻辑进行变化，便于用户界面的设计和改进。
