@@ -17,21 +17,21 @@
 `csharp
 public class PlayerModel
 {
-    // 玩家生命值，默认为100
+     玩家生命值，默认为100
     public int Health { get; set; } = 100;
 
-    // 玩家得分，默认为0
+     玩家得分，默认为0
     public int Score { get; set; } = 0;
 
-    // 扣除生命值的方法
+     扣除生命值的方法
     public void TakeDamage(int damage)
     {
         Health -= damage;
-        // 确保生命值不低于0
+         确保生命值不低于0
         if (Health < 0) Health = 0;
     }
 
-    // 增加得分的方法
+     增加得分的方法
     public void AddScore(int points)
     {
         Score += points;
@@ -44,23 +44,23 @@ csharp
 
 public class HealthView : MonoBehaviour
 {
-    public Text healthText; // UI 文本组件，用于显示生命值
+    public Text healthText;  UI 文本组件，用于显示生命值
 
-    // 更新生命值显示的方法
+     更新生命值显示的方法
     public void UpdateHealthDisplay(int health)
     {
-        healthText.text = "Health: " + health; // 更新文本内容
+        healthText.text = "Health: " + health;  更新文本内容
     }
 }
 
 public class ScoreView : MonoBehaviour
 {
-    public Text scoreText; // UI 文本组件，用于显示得分
+    public Text scoreText;  UI 文本组件，用于显示得分
 
-    // 更新得分显示的方法
+     更新得分显示的方法
     public void UpdateScoreDisplay(int score)
     {
-        scoreText.text = "Score: " + score; // 更新文本内容
+        scoreText.text = "Score: " + score;  更新文本内容
     }
 }
 3. 创建控制器（Controller）
@@ -70,39 +70,39 @@ csharp
 
 public class GameController : MonoBehaviour
 {
-    private PlayerModel playerModel; // 玩家模型
-    private HealthView healthView; // 生命值视图
-    private ScoreView scoreView; // 得分视图
+    private PlayerModel playerModel;  玩家模型
+    private HealthView healthView;  生命值视图
+    private ScoreView scoreView;  得分视图
 
-    // 游戏开始时初始化模型和视图
+     游戏开始时初始化模型和视图
     private void Start()
     {
-        playerModel = new PlayerModel(); // 创建玩家模型
-        healthView = FindObjectOfType<HealthView>(); // 获取生命值视图
-        scoreView = FindObjectOfType<ScoreView>(); // 获取得分视图
+        playerModel = new PlayerModel();  创建玩家模型
+        healthView = FindObjectOfType<HealthView>();  获取生命值视图
+        scoreView = FindObjectOfType<ScoreView>();  获取得分视图
 
-        UpdateUI(); // 初始化 UI 显示
+        UpdateUI();  初始化 UI 显示
     }
 
-    // 更新 UI 显示的方法
+     更新 UI 显示的方法
     private void UpdateUI()
     {
-        healthView.UpdateHealthDisplay(playerModel.Health); // 更新生命值
-        scoreView.UpdateScoreDisplay(playerModel.Score); // 更新得分
+        healthView.UpdateHealthDisplay(playerModel.Health);  更新生命值
+        scoreView.UpdateScoreDisplay(playerModel.Score);  更新得分
     }
 
-    // 玩家受到伤害
+     玩家受到伤害
     public void TakeDamage(int damage)
     {
-        playerModel.TakeDamage(damage); // 更新模型生命值
-        UpdateUI(); // 更新 UI 显示
+        playerModel.TakeDamage(damage);  更新模型生命值
+        UpdateUI();  更新 UI 显示
     }
 
-    // 玩家得分
+     玩家得分
     public void AddScore(int points)
     {
-        playerModel.AddScore(points); // 更新模型得分
-        UpdateUI(); // 更新 UI 显示
+        playerModel.AddScore(points);  更新模型得分
+        UpdateUI();  更新 UI 显示
     }
 }
 `
