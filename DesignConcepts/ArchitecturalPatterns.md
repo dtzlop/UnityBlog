@@ -36,7 +36,7 @@ public class PlayerModel {
 }
 
 
-```
+
 ### 2. 视图（View）
 视图负责呈现模型数据给用户。它关注用户界面（UI）的展示，不处理业务逻辑。视图应尽量保持简洁，关注于显示内容和用户交互。
 
@@ -44,7 +44,7 @@ public class PlayerModel {
 事件处理：响应用户输入，将其传递给控制器。
 示例：
 
-csharp
+```csharp
 复制代码
 public class PlayerView : MonoBehaviour {
     public Text healthText;
@@ -57,7 +57,7 @@ public class PlayerView : MonoBehaviour {
 }
 
 
-```
+
 ### 3. 控制器（Controller）
 控制器作为模型和视图之间的中介，负责处理用户输入并更新模型和视图。它接收用户事件，更新模型状态，然后通知视图进行更新。
 
@@ -66,7 +66,7 @@ public class PlayerView : MonoBehaviour {
 更新视图：通知视图更新以反映模型的新状态。
 示例：
 
-csharp
+```csharp
 复制代码
 public class PlayerController : MonoBehaviour {
     private PlayerModel model;
