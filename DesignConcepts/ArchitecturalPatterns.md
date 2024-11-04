@@ -106,13 +106,69 @@ public class GameController : MonoBehaviour
         UpdateUI();
     }
 }
-3. 总结
-优点：
 
-增强了代码的可维护性和可扩展性。
-使得不同开发者可以独立工作在模型、视图和控制器上。
-便于单元测试，因为模型和控制器是分开的。
-缺点：
+
+### 2. MVP 模式（Model-View-Presenter）
+
+**MVP**（Model-View-Presenter）是一种将应用程序分为模型、视图和呈现者（Presenter）三部分的设计模式。其主要目的是通过引入呈现者来简化视图和模型之间的交互。
+
+#### 原理
+
+- **模型（Model）**：
+  - 管理应用程序的数据和业务逻辑。
+
+- **视图（View）**：
+  - 显示用户界面，并将用户输入传递给呈现者。
+  - 视图通常使用 Unity 的 UI 元素实现。
+
+- **呈现者（Presenter）**：
+  - 处理所有的业务逻辑，接受视图的输入，更新模型，并在模型改变时更新视图。
+
+#### 在 Unity 中的实现步骤
+
+1. **创建模型（Model）**：与 MVC 中的模型相同。
+
+2. **创建视图（View）**：
+
+```csharp
+public interface IPlayerView
+{
+    void UpdateHealthDisplay(int health);
+    void UpdateScoreDisplay(int score);
+}
+创建呈现者（Presenter）：
+csharp
+复制代码
+public class PlayerPresenter
+{
+    private readonly IPlayerView view;
+    private readonly PlayerModel model;
+
+    public PlayerPresenter(IPlayerView view, PlayerModel model)
+    {
+        this.view = view;
+        this.model = model;
+        UpdateUI();
+    }
+
+    public void UpdateUI()
+    {
+        view.UpdateHealthDisplay(model.Health);
+        view.UpdateScoreDisplay(model.Score);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        model.TakeDamage(damage);
+        UpdateUI();
+    }
+
+    public void AddScore(int points)
+    {
+        model.AddScore(points);
+        UpdateUI();
+    }
+}
 
 对于简单的应用程序，MVC 可能显得过于复杂。
 需要在模型、视图和控制器之间管理更多的代码。
