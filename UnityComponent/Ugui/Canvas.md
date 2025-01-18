@@ -1,4 +1,4 @@
-# Unity Canvas, Canvas Scaler 和 Graphic Raycaster 组件基础属性
+# Unity Canvas
 
 ## Canvas 组件
 
