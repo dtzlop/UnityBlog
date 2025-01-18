@@ -27,8 +27,6 @@
   - **Normal**：启用法线通道。
   - **Color**：启用颜色通道。
 
-- **Vertex Color Always I**：
-  - 这是一个提示信息，不是可选属性。
 
 ## Canvas Scaler 组件
 
