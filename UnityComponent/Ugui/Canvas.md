@@ -57,11 +57,6 @@
 - **合批处理**: 让能合批的UI元素一起绘制，确保它们的材质、纹理等一致。
 - **隐藏未使用的UI**: 在不需要显示时，将UI元素设为inactive，避免渲染。
 
-## 使用Canvas的渲染模式
-
-- **Screen Space - Overlay**: 使用这个模式时，UI不依赖于相机，减少渲染复杂性。
-- **World Space Canvas**: 减少Canvas数量，合理设置Clipping Plane。
-
 ## 优化文本渲染
 
 - **TextMeshPro**: 使用TextMeshPro减少Draw Call，特别是复杂文本。
@@ -77,10 +72,6 @@
 - **静态UI**: 预先烘焙成大图（如背景），减少动态UI的Draw Call。
 - **动态UI**: 只动态生成变动的部分，减少创建和销毁操作。
 
-## 优化Canvas的更新策略
-
-- **Canvas Update Phase**: 设置Canvas在早期阶段更新（如PreCull），减少不必要的更新。
-
 ## 减少复杂的效果
 
 - **简化Shader**: 使用简单或专门的轻量级着色器。
@@ -89,11 +80,6 @@
 ## 使用对象池
 
 - **UI对象池**: 对于频繁创建和销毁的UI，使用对象池避免重复操作。
-
-## Profile和调整
-
-- **Profiler工具**: 使用Profiler分析UI的Draw Call，找出瓶颈。
-- **逐步优化**: 根据分析结果，逐步调整和优化。
 
 ## 考虑多Canvas策略
 
