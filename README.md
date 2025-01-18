@@ -15,3 +15,5 @@
 - [导航](UnityComponent/Navigation.md)
 ## Unity Ugui Component
 - [画布](UnityComponent/Ugui/Canvas.md)
+- [图像](UnityComponent/Ugui/Image.md)
+- [滑动视图](UnityComponent/Ugui/ScrollView.md)
