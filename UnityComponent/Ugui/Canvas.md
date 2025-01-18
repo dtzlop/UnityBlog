@@ -45,7 +45,7 @@
   - **Everything**：所有层级都有可能阻挡射线投射。
   - 用户还可以选择特定的层，如**Default**、**TransparentFX**、**Ignore Raycast**等。
  
-#注意事项
+# 注意事项 -------------------------------
 # Canvas的渲染机制
 
 ## Canvas Renderer
