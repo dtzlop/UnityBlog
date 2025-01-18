@@ -1,4 +1,4 @@
-# Unity UI Image 组件
+# Unity UI Image RawImage 组件
 
 ## Source Image
 用于指定UI Image组件要显示的精灵（Sprite）。你可以在这里选择一个精灵文件，这样UI元素就会显示这个精灵的图像。
