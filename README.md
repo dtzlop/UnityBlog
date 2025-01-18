@@ -14,3 +14,4 @@
 - [刚体](UnityComponent/RigidyBody.md)
 - [导航](UnityComponent/Navigation.md)
 ## Unity Ugui Component
+- [画布](UnityComponent/Ugui/Canvas.md)
