@@ -83,9 +83,6 @@ TextMeshPro（简称 TMP）是 Unity 官方推荐的高级文本渲染系统，�
 ## 7. 参考资源
 
 - 官方文档: https://docs.unity3d.com/Packages/com.unity.textmeshpro@latest
-- TextMeshPro 官方教程视频
-- Unity 论坛和社区样例项目
 
 ---
 
-🎯 *TextMeshPro 是 Unity UI 文本渲染的行业标准，掌握它能极大提升 UI 质量和性能。*
