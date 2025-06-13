@@ -22,16 +22,8 @@
 
 ## 🚀 使用步骤
 
-### 1️⃣ 引入命名空间
 
-```csharp
-using Unity.Burst;
-using Unity.Mathematics;
-```
-
----
-
-### 2️⃣ 添加 `[BurstCompile]` 特性
+### 1️⃣ 添加 `[BurstCompile]` 特性
 
 ```csharp
 [BurstCompile]
