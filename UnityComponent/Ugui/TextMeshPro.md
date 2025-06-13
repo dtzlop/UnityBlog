@@ -80,7 +80,9 @@ public class TMPExample : MonoBehaviour
         tmpText.alignment = TextAlignmentOptions.Center;
     }
 }
+
 ---
+
 ## 5. 重要属性与方法
 
 | 属性/方法               | 说明                             |
