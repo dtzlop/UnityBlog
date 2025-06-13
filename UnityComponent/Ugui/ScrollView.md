@@ -136,7 +136,7 @@ public class InfiniteScroll : MonoBehaviour
 
     void UpdateItem(RectTransform item, Data data)
     {
-        // 这里根据你的实际需求更新UI元素
+        // 根据实际需求更新UI元素
         // 例如，更新文本、图片等
     }
 }
