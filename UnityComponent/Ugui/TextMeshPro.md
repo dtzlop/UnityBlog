@@ -53,37 +53,7 @@ TextMeshPro（简称 TMP）是 Unity 官方推荐的高级文本渲染系统，�
 
 ---
 
-## 4. 使用示例
-
-```csharp
-using TMPro;
-using UnityEngine;
-
-public class TMPExample : MonoBehaviour
-{
-    public TextMeshProUGUI tmpText;
-
-    void Start()
-    {
-        // 设置文本内容
-        tmpText.text = "Hello <color=#FF0000>TextMeshPro</color>!";
-
-        // 设置字体大小
-        tmpText.fontSize = 36;
-
-        // 启用描边
-        tmpText.fontSharedMaterial.EnableKeyword("OUTLINE_ON");
-        tmpText.outlineColor = Color.black;
-        tmpText.outlineWidth = 0.2f;
-
-        // 设置对齐方式
-        tmpText.alignment = TextAlignmentOptions.Center;
-    }
-}
-
----
-
-## 5. 重要属性与方法
+## 4. 重要属性与方法
 
 | 属性/方法               | 说明                             |
 |------------------------|----------------------------------|
