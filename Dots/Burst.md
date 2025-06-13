@@ -40,7 +40,7 @@ public struct MyBurstJob : IJob
 
 ---
 
-### 3️⃣ 配合 Job 调用
+### 2️⃣ 配合 Job 调用
 
 ```csharp
 void Start()
