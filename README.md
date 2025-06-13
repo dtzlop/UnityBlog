@@ -16,6 +16,7 @@
 ## Unity Ugui Component
 - [画布](UnityComponent/Ugui/Canvas.md)
 - [图像](UnityComponent/Ugui/Image.md)
+- [文本](UnityComponent/Ugui/TextMeshPro.md)
 - [滑动视图](UnityComponent/Ugui/ScrollView.md)
 ## Unity Dots
 - [Dots技术栈](Dots/Dots.md)
