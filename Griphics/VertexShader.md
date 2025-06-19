@@ -6,7 +6,6 @@
 
 顶点着色器是 GPU 渲染管线中的第一道重要工序，运行在顶点级别上。它的主要任务是将 3D 模型的顶点数据从对象空间逐步转换到裁剪空间，为后续光栅化和片段处理奠定基础。
 
-流程图清晰展示了这一过程：从对象空间（Object Space）通过世界空间（World Space）和观察空间（View Space），最终到达裁剪空间（Clip Space），每个步骤都依赖特定的矩阵变换。
 
 ---
 
@@ -80,3 +79,6 @@
 - **后续支持**：  
   输出数据由硬件自动执行裁剪和背面剔除。
 
+流程图清晰展示了这一过程：从对象空间（Object Space）通过世界空间（World Space）和观察空间（View Space），最终到达裁剪空间（Clip Space），每个步骤都依赖特定的矩阵变换。
+
+![vertexShader](https://github.com/user-attachments/assets/f38d6c8c-f8a6-4383-acb4-405c14cbaddb)
