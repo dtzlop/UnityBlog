@@ -68,6 +68,6 @@
 
 ---
 
-> 循环绘制所有物体，每帧重复上述流程。
+
 ![wechat_2025-06-19_091244_986](https://github.com/user-attachments/assets/13f88034-5a14-473d-aca6-8cf07d70407c)
 
