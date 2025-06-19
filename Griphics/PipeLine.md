@@ -131,6 +131,4 @@
 - 通过 ScriptableRenderPipeline API 实现完全自定义
 - 可控制所有渲染过程，适合高端项目或引擎开发
 
----
-
 ![simpleShader](https://github.com/user-attachments/assets/b26182cb-5041-468b-b9ab-c5afafd15d99)
