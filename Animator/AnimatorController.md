@@ -1,6 +1,5 @@
 # 🎮 Unity Animator 模块化深入讲解
 
-> 本文聚焦于 Unity 中 Animator 系统的各个模块组成，包含每个模块的职责、原理与使用建议，不涉及 Timeline 或 Playable 等外围系统。
 
 ---
 
