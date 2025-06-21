@@ -4,7 +4,7 @@
  
 - [编程范式](DesignConcepts/ProgrammingParadigms.md)
 - [设计模式](DesignConcepts/DesignPatterns.md)
-- [架构模式](DesignConcepts/ArchitecturalPatterns.md)
+- [UI架构模式](DesignConcepts/ArchitecturalPatterns.md)
 ## Unity Component
 - [摄像机](UnityComponent/Camera.md)
 - [声音源](UnityComponent/AudioSource.md)
