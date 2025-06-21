@@ -33,6 +33,7 @@
 - [行为树](BehaviorControl/FSM.md)
 ## Algorithm
 - [空间算法](Algorithm/SpatialPartitioning.md)
+- [排序算法](Algorithm/Sorting.md)
 
 
 ## Unity Performance Optimization
