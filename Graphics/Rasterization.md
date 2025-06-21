@@ -56,4 +56,5 @@ v2f vert(appdata v) {
 | **插值属性数量**  | 顶点输出越多，光栅化阶段计算压力越大               |
 
 ---
+![Rasterization](https://github.com/user-attachments/assets/009ffbf0-f400-447e-964d-e0a804adcb06)
 
