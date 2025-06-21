@@ -147,7 +147,7 @@ public struct ColorComponent : IComponentData
 
 ---
 
-## 📈 性能优势（真实场景）
+## 📈 性能优势
 
 | 操作                         | GameObject       | ECS 实现       |
 |------------------------------|------------------|----------------|
@@ -159,12 +159,3 @@ public struct ColorComponent : IComponentData
 
 ---
 
-## 📚 推荐学习资源
-
-- [Entities 官方文档](https://docs.unity3d.com/Packages/com.unity.entities@latest/)
-- [DOTS Samples on GitHub](https://github.com/Unity-Technologies/EntityComponentSystemSamples)
-- [Unity Learn - DOTS](https://learn.unity.com/)
-
----
-
-🎯 *ECS 是构建高性能、数据导向游戏逻辑的核心机制，配合 JobSystem 和 Burst，适合万人同屏、高频逻辑、模拟系统等。*
