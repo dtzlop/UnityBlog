@@ -25,6 +25,8 @@
 ## Unity Effect
 - [粒子特效](ParticleSystem//ParticleSystem.md)
 ## Unity AssetsManagement
+- [资源管理-Ab包](Assets/AssetBundle.md)
+
 
 ## Unity Behavior Control System
 - [FSM有限状态机](BehaviorControl/FSM.md)
