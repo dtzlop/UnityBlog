@@ -1,20 +1,8 @@
-# ✨ Unity 粒子系统（Particle System）深入讲解
-
-> Unity 粒子系统是一套基于模块的视觉效果系统，常用于模拟火焰、烟雾、爆炸、雨雪、光环、尾迹等特效。
+# ✨ Unity 粒子系统（Particle System）讲解
 
 ---
 
-## 🧩 一、粒子系统的基本结构
-
-Unity 粒子系统通过 `ParticleSystem` 组件工作，核心为 **一个发射器（Emitter）+ 多个模块（Modules）** 控制其生命周期、运动、外观。
-
-```text
-GameObject ➝ ParticleSystem（粒子发射器）
-```
-
----
-
-## ⚙️ 二、核心模块介绍
+## ⚙️ 一、核心模块介绍
 
 ### 🔸 1. **Main（主模块）**
 
@@ -121,7 +109,7 @@ Size 曲线从 0.1 ➝ 1.2 ➝ 0
 
 ---
 
-## 🧪 三、进阶功能
+## 🧪 二、进阶功能
 
 ### 🔹 子粒子系统（Sub Emitters）
 
@@ -163,19 +151,9 @@ void OnParticleTrigger() {
 
 ---
 
-## 🎮 四、常见粒子用途示例
 
-| 特效类型     | 模块搭配建议                                           |
-|--------------|--------------------------------------------------------|
-| 火焰         | Cone + Color Over Lifetime（橙 ➝ 红 ➝ 黑）            |
-| 爆炸         | Burst + Sub Emitters（火光 ➝ 烟雾）                   |
-| 雨/雪        | Rate over Time + Collision + Force                    |
-| 魔法轨迹     | Stretch Billboard + Trail                             |
-| 蒸汽气流     | Size Over Lifetime + Gravity Modifier（向上）         |
 
----
-
-## 🧰 五、性能优化建议
+## 🧰 三、性能优化建议
 
 | 建议                              | 原因                        |
 |-----------------------------------|-----------------------------|
