@@ -111,6 +111,7 @@
 | **几何阶段** | GPU（顶点管线） | 顶点变换、裁剪、插值准备 | 屏幕空间图元 + 插值属性 |
 | **光栅化阶段** | GPU（片段管线） | 光照、纹理、深度测试、混合、写入帧缓冲 | 最终图像 |
 
+![simpleShader](https://github.com/user-attachments/assets/b26182cb-5041-468b-b9ab-c5afafd15d99)
 ---
 
 ## 五、Unity 渲染管线实现与扩展
@@ -135,4 +136,3 @@
 - 通过 ScriptableRenderPipeline API 实现完全自定义
 - 可控制所有渲染过程，适合高端项目或引擎开发
 
-![simpleShader](https://github.com/user-attachments/assets/b26182cb-5041-468b-b9ab-c5afafd15d99)
