@@ -22,22 +22,6 @@
 → 模板值（Stencil）
 ```
 
----
-
-## 📊 执行流程图
-
-```text
-片元数据 (Color, Depth)
-      ↓
-Alpha测试（可选）
-      ↓
-模板测试 Stencil Test（可选）
-      ↓
-深度测试 Depth Test
-      ↓
-颜色混合 Blending
-      ↓
-写入帧缓冲区（FrameBuffer）
 
 ---
 
@@ -117,7 +101,21 @@ FinalColor = SrcColor * SrcFactor + DstColor * DstFactor
 ---
 
 
+ 
+## 📊 执行流程图
 
+```text
+片元数据 (Color, Depth)
+      ↓
+Alpha测试（可选）
+      ↓
+模板测试 Stencil Test（可选）
+      ↓
+深度测试 Depth Test
+      ↓
+颜色混合 Blending
+      ↓
+写入帧缓冲区（FrameBuffer）
 
 
 ![H](https://github.com/user-attachments/assets/0d38f3c9-4a50-4bb7-be89-b4b7dea2dee6)
