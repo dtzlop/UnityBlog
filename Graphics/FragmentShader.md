@@ -20,6 +20,7 @@
 
 
 
+![Fragment shader](https://github.com/user-attachments/assets/f49e7e92-e41c-4b54-9ac3-363412b2bb17)
 
 
 ---
@@ -39,6 +40,7 @@
 sampler2D _MainTex;
 fixed4 col = tex2D(_MainTex, i.uv); // 过滤模式由采样器决定
 ```
+![Fragment shader2](https://github.com/user-attachments/assets/745fc30e-5f64-437e-9e61-fdd2c8aca77d)
 
 ---
 
@@ -55,6 +57,7 @@ fixed4 col = tex2D(_MainTex, uv); // GPU 自动选 Mipmap 层
 ```
 
 ✅ Unity 中默认会为贴图开启 Mipmap，可在 Import Settings 中关闭。
+![Fragment shader3](https://github.com/user-attachments/assets/26db13d0-da97-4157-93a9-644a3893cf8b)
 
 ---
 
@@ -73,6 +76,7 @@ sampler2D _Tex : register(s0);
 ```
 
 可以在 Unity 的贴图 Import 设置中设置 Wrap Mode。
+![Fragment shader4](https://github.com/user-attachments/assets/fdda5206-47ac-4441-9518-aa5fa19a40c0)
 
 ---
 
@@ -90,31 +94,9 @@ sampler2D _Tex : register(s0);
 ✅ Unity 可在 Import Settings 中设置压缩格式，也支持按平台配置。
 
 ---
+![Fragment shader5](https://github.com/user-attachments/assets/c7250572-ef95-462f-8309-4719a258379f)
 
-## 🔁 补充：纹理采样函数在 Shader 中的使用
-
-```csharp
-// 标准采样函数
-sampler2D _MainTex;
-float4 frag (v2f i) : SV_Target
-{
-    float4 col = tex2D(_MainTex, i.uv);
-    return col;
-}
-```
-
-- `tex2D` 是 Unity CG 中的传统采样函数（Surface Shader）；
-- 在 HLSL 中可使用 `Sample()` 函数配合 `SamplerState` 更精细控制：
-
-```hlsl
-Texture2D _MainTex;
-SamplerState sampler_MainTex;
-float4 frag (v2f i) : SV_Target
-{
-    return _MainTex.Sample(sampler_MainTex, i.uv);
-}
-```
-
+ 
 ---
 
 ## 🧠 小结：纹理技术要点汇总
@@ -128,7 +110,7 @@ float4 frag (v2f i) : SV_Target
 | 压缩格式   | 影响加载速度与内存占用，需按平台选择             |
 
 ---
-![Fragment shader](https://github.com/user-attachments/assets/d2dbec17-01cf-4ec0-9425-a3c9dbdd7c87)
+ 
 
 
 
