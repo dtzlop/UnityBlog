@@ -114,7 +114,7 @@
 ![simpleShader](https://github.com/user-attachments/assets/b26182cb-5041-468b-b9ab-c5afafd15d99)
 ---
 
-## 五、Unity 渲染管线实现与扩展
+## 五、Unity 渲染管线对比
 
 ### ✅ 内置渲染管线（Built-in Render Pipeline）
 
