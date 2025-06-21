@@ -31,6 +31,9 @@
 ## Unity Behavior Control System
 - [FSM有限状态机](BehaviorControl/FSM.md)
 - [行为树](BehaviorControl/FSM.md)
+## Algorithm
+- [空间算法](Algorithm/SpatialPartitioning.md)
+
 
 ## Unity Performance Optimization
 - [Unity性能优化](PerformanceOptimization/PerformanceOptimization.md)
