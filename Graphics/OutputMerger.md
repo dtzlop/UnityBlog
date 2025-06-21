@@ -116,6 +116,7 @@ Alpha测试（可选）
 颜色混合 Blending
       ↓
 写入帧缓冲区（FrameBuffer）
+```
 ---
 
 
