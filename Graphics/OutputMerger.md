@@ -116,6 +116,7 @@ Alpha测试（可选）
 颜色混合 Blending
       ↓
 写入帧缓冲区（FrameBuffer）
+---
 
 
 ![H](https://github.com/user-attachments/assets/0d38f3c9-4a50-4bb7-be89-b4b7dea2dee6)
