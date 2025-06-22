@@ -19,9 +19,9 @@
 - [文本](UnityComponent/Ugui/TextMeshPro.md)
 - [滑动视图](UnityComponent/Ugui/ScrollView.md)
 
-## Unity Animator
-- [动画控制器](Animator/AnimatorController.md)
-
+## Unity Animation
+- [动画控制器](Animation/AnimatorController.md)
+- [Gpu动画](Animation/GpuAnimation.md)
 ## Unity Effect
 - [粒子特效](ParticleSystem//ParticleSystem.md)
 ## Unity AssetsManagement
