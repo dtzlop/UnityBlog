@@ -28,7 +28,7 @@
 - [Gpu动画](Animation/GpuAnimation.md)
 ## Unity Effect
 - [粒子特效](ParticleSystem//ParticleSystem.md)
-## Unity AssetsManagement
+## Unity Assets Management
 - [资源管理-Ab包](Assets/AssetBundle.md)
 
 
@@ -44,7 +44,7 @@
 - [Unity性能优化](PerformanceOptimization/PerformanceOptimization.md)
 
 
-## Unity MultiPlayerNetworking
+## Unity MultiPlayer Networking
 - [多人游戏网络同步策略](MultiPlayerNetworking/NetworkSyncstrategy.md)
 - [网络协议](MultiPlayerNetworking/NetworkTransport.md)
 
