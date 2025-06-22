@@ -6,7 +6,7 @@
 - [设计模式](DesignConcepts/DesignPatterns.md)
 - [UI架构模式](DesignConcepts/ArchitecturalPatterns.md)
   
-## programming Language
+## Programming Language
 - [CSharp](Language/CSharp.md)
   
 ## Unity Component
