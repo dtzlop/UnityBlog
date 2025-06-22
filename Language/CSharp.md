@@ -120,39 +120,7 @@ async void LoadSceneAsync() {
 
 ---
 
-## 8. 单例模式（Singleton）
-
-**定义**：确保一个类只有一个实例，并提供全局访问。
-
-**用途**：游戏控制器、音效管理、网络管理、配置中心。
-
-**示例**：
-```csharp
-public class GameManager : MonoBehaviour {
-    public static GameManager Instance { get; private set; }
-    void Awake() => Instance = this;
-}
-```
-
----
-
-## 9. 特性（Attribute）
-
-**定义**：为类、字段、方法添加元信息，控制行为或反射解析。
-
-**用途**：自定义 Inspector、右键菜单、自动注册。
-
-**示例**：
-```csharp
-[ContextMenu("Reset Player Data")]
-void ResetData() {
-    // 编辑器右键执行
-}
-```
-
----
-
-## 10. 反射（Reflection）
+## 8. 反射（Reflection）
 
 **定义**：运行时读取类型信息，支持动态调用方法、获取属性。
 
