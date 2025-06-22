@@ -94,6 +94,5 @@ Unity DOTS（Data-Oriented Tech Stack）为大规模游戏场景提供高性能�
 
 - [Unity 官方 DOTS 文档](https://docs.unity3d.com/Packages/com.unity.entities@latest/)
 - [Unity Jobs/Burst Samples](https://github.com/Unity-Technologies/EntityComponentSystemSamples)
-- [性能分析推荐：Unity Profiler + DOTS Analysis](https://docs.unity3d.com/Manual/Profiler.html)
 
 ---
