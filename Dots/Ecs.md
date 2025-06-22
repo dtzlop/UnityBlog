@@ -139,7 +139,7 @@ public struct ColorComponent : IComponentData
 {
     public float4 Value;
 }
-
+```
 
 ---
 
