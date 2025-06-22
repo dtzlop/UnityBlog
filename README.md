@@ -30,7 +30,7 @@
 
 ## Unity Behavior Control System
 - [FSM有限状态机](BehaviorControl/FSM.md)
-- [行为树](BehaviorControl/FSM.md)
+- [行为树](BehaviorControl/BehaviorTree.md)
 ## Algorithm
 - [空间算法](Algorithm/SpatialPartitioning.md)
 - [排序算法](Algorithm/Sorting.md)
