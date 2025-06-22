@@ -1,7 +1,5 @@
 # 🧬 Unity ECS（Entity Component System）指南
 
-`ECS` 是 Unity DOTS 的核心模块，专为数据导向架构设计，用于高性能管理成千上万实体。
-
 ---
 
 ## ✅ 核心理念
@@ -141,9 +139,7 @@ public struct ColorComponent : IComponentData
 {
     public float4 Value;
 }
-```
 
-确保使用 DOTS Compatible Shader（URP + Shader Graph）
 
 ---
 
