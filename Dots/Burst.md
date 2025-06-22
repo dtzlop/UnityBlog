@@ -1,6 +1,5 @@
 # ⚡ Unity Burst 编译器 指南
 
-`Burst Compiler` 是 Unity DOTS 架构中的高性能原生编译器，专为提升 `Job System` 和 `ECS` 的执行效率而设计。
 
 ---
 
@@ -112,24 +111,6 @@ Jobs -> Burst -> Enable Compilation ✔️
 | `FloatMode`       | 性能模式（Fast/Default）    |
 | `CompileSynchronously` | 编译是否同步             |
 
----
-
-### ⛓ 与调度链整合
-
-```csharp
-[BurstCompile]
-public struct PhysicsJob : IJobParallelFor
-{
-    public NativeArray<float3> positions;
-    [ReadOnly] public NativeArray<float3> velocities;
-    public float deltaTime;
-
-    public void Execute(int index)
-    {
-        positions[index] += velocities[index] * deltaTime;
-    }
-}
-```
 
 ---
 
@@ -153,13 +134,3 @@ public struct PhysicsJob : IJobParallelFor
 | 平台一致性         | 有偏差         | 高度一致         |
 
 ---
-
-## 📚 参考资源
-
-- [Burst 官方文档](https://docs.unity3d.com/Packages/com.unity.burst@latest/)
-- [Unity Mathematics Package](https://docs.unity3d.com/Packages/com.unity.mathematics@latest/)
-- [性能优化案例分析（Unity Blog）](https://blog.unity.com/)
-
----
-
-🎯 *Burst 最适合用于计算密集型 Job、物理模拟、动画混合、路径寻找等场景，是构建高性能 Unity 项目的关键工具之一。*
