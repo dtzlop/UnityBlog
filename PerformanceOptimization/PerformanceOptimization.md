@@ -12,17 +12,14 @@
   - 适用于不移动的物体，勾选 Static 标签 + 使用相同材质
 - 动态合批（Dynamic Batching）：
   - 小物体（顶点数 < 900）+ 相同材质
-- SRP Batcher（推荐 URP/HDRP）：
-  - 支持大量 Shader Variant 统一合批，适用于中大型项目
 
 ### ✅ 1.2 GPU Instancing
 
 - 适用于大量相同材质的动态对象（如草、单位、子弹）
-- `Material.enableInstancing = true` + `Graphics.DrawMeshInstanced`
 
 ### ✅ 1.3 UI 渲染优化
 
-- 使用 `Canvas 分层（多个 Canvas）`，避免整体重建
+- 使用 `Canvas 动静分离`
 - 禁用不活跃 UI 的 `GraphicRaycaster`
 - 减少 Canvas 内部的重排（Layout Group）
 
@@ -36,25 +33,21 @@
 
 ## 🔧 二、CPU 优化（逻辑执行）
 
-### ✅ 2.1 Update 优化策略
+ 
 
-- 使用事件驱动替代每帧轮询（如 Observer、Signal）
-- 使用协程或 `TimerManager` 控制不连续行为
-- 使用 `FixedUpdate` 仅处理物理逻辑，其他尽量在 `Update` 中处理
-
-### ✅ 2.2 脚本 GC 优化
+### ✅ 2.1 脚本 GC 优化
 
 - 避免频繁 `new` 或创建临时字符串
 - 使用 `ObjectPool` 管理 GameObject/组件
 - 避免在 `Update()` 中频繁使用 LINQ、`string.Format`
 
-### ✅ 2.3 动画系统开销
+### ✅ 2.2 动画系统开销
 
 - Animator Controller 状态复杂度影响性能
 - 尽量使用 `Play()` 控制而不是复杂状态机跳转
 - 对不可见对象关闭 Animator 或切换 `CullingMode`
 
-### ✅ 2.4 物理系统优化
+### ✅ 2.3 物理系统优化
 
 - 降低 `Fixed Timestep`（例如从 0.02 ➝ 0.04）
 - 禁用不必要的碰撞体（Trigger）/ `Rigidbody.isKinematic`
@@ -72,23 +65,9 @@
 
 ### ✅ 3.2 UI 内存管理
 
-- ScrollView 中大量 Item 应使用**虚拟化技术**
-- 尽量使用 `SpriteAtlas` 替代散图，减少纹理内存
-
-### ✅ 3.3 资源加载管理
-
-- 禁止 `Resources.Load` 批量使用，建议转为 Addressables
-- 使用 `UnloadUnusedAssets()` + GC.Collect() 控制回收点
-- 避免同时加载大量 Asset，建议预加载 + 异步
-
-### ✅ 3.4 Memory Profiler 使用建议
-
-- 使用 Unity 官方 Memory Profiler 包
-- 分析：
-  - **Texture** 占比大？是否使用了超大贴图
-  - **Mono Heap** 爆炸？代码是否 GC 频繁
-  - **GameObject Count** 是否大量未销毁节点残留
-
+- ScrollView 使用无限循环列表
+- 使用图集
+- 使用 TMP FontAsset 代替原生字体（TTF），避免运行时生成字形缓存，减少内存占用。
 ---
 
 ## 💡 四、GPU 优化（图形管线）
@@ -117,16 +96,15 @@
 
 ### ✅ 5.1 异步加载（Async）
 
-- 使用 `SceneManager.LoadSceneAsync` 替代阻塞式加载
-- Addressables 异步加载 UI/资源/模型
-- 加载界面预加载关键资源（避免加载时白屏卡顿）
+- 异步加载 UI/资源/模型
+- 加载界面预加载关键资源
 
 ### ✅ 5.2 多场景协作（Sub Scene）
 
 - 使用 Additive Scene 分离 UI、逻辑、主场景
 - 场景异步加载后使用 `SceneManager.SetActiveScene()`
 
-### ✅ 5.3 AssetBundle / Addressables 策略
+### ✅ 5.3 AssetBundle 策略
 
 - 按模块打包资源（UI / 地图 / 音效 / 特效）
 - 使用 LRU 策略释放缓存（`Addressables.Release()`）
