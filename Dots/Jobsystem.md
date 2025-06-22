@@ -1,6 +1,5 @@
 # 🧵 Unity Job System 指南
 
-Unity Job System 是 Unity DOTS（Data-Oriented Tech Stack）中的基础模块，它将计算从主线程迁移至多个 Worker Thread，实现高性能并行计算。
 
 ---
 
