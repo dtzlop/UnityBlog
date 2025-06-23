@@ -66,29 +66,11 @@ animator.SetBool("IsJumping", true);
 animator.SetTrigger("Die");
 ```
 
----
 
-## 🌀 4. Blend Tree（混合树）
-
-一个特殊的“状态”，用于在多个动画之间进行插值混合。
-
-### 场景举例：
-
-- `Speed` 控制 Idle ➝ Walk ➝ Run 的过渡
-- `SpeedX` / `SpeedY` 控制 2D 方向移动
-
-```text
-Blend Tree（Speed）
- ├── Idle（Speed = 0）
- ├── Walk（Speed = 1）
- └── Run（Speed = 5）
-```
-
-优点：避免频繁切换状态，过渡更自然。
 
 ---
 
-## 🧱 5. 层（Layers）
+## 🧱 4. 层（Layers）
 
 Animator 可有多个动画层叠加执行。
 
@@ -106,6 +88,23 @@ animator.SetLayerWeight(1, 1.0f);
 - `AvatarMask`：决定层影响哪些骨骼
 - `Weight`：层影响力（0~1）
 
+ ---
+
+## 🌀 5. Blend Tree（混合树）
+
+一个特殊的“状态”，用于在多个动画之间进行插值混合。
+
+### 场景举例：
+
+- `Speed` 控制 Idle ➝ Walk ➝ Run 的过渡
+- `SpeedX` / `SpeedY` 控制 2D 方向移动
+
+```text
+Blend Tree（Speed）
+ ├── Idle（Speed = 0）
+ ├── Walk（Speed = 1）
+ └── Run（Speed = 5）
+```
  
 
 ---
