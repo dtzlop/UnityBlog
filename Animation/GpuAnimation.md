@@ -109,17 +109,7 @@ public class GPUAnimationController : MonoBehaviour {
 }
 ```
  
----
 
- 
- 
-
-## 🧪 使用场景
-
-- 大型 MMO 场景（城镇 / 战场）
-- 自动战斗 / AI 怪物大军
-- 策略类成群兵种渲染
-- 地图中非交互装饰角色（村民、观众）
 
 ---
  
