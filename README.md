@@ -27,8 +27,8 @@
 - [动画控制器](Animation/AnimatorController.md)
 - [Gpu动画](Animation/GpuAnimation.md)
 ## Unity Effect
-- [粒子特效](ParticleSystem//ParticleSystem.md)
-- [ui粒子特效](ParticleSystem//UIParticle.md)
+- [粒子特效制作](ParticleSystem//ParticleSystem.md)
+- [ui如何显示粒子特效](ParticleSystem//UIParticle.md)
 
  
 ## Unity Assets Management
