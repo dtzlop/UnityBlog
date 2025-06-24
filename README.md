@@ -28,6 +28,9 @@
 - [Gpu动画](Animation/GpuAnimation.md)
 ## Unity Effect
 - [粒子特效](ParticleSystem//ParticleSystem.md)
+- [ui粒子特效](ParticleSystem//UIParticle.md)
+
+ 
 ## Unity Assets Management
 - [资源管理-Ab包](Assets/AssetBundle.md)
 
