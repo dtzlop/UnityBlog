@@ -89,7 +89,8 @@ Unity DOTS（Data-Oriented Tech Stack）为大规模游戏场景提供高性能�
 - 最独立且作用大：Job System，可广泛应用于各种项目，性能提升显著。
 - 技术上独立但作用小：Burst Compiler，单独使用场景有限，需结合 Job System 发挥最大价值。
 - 独立但作用中等：ECS，适合数据导向设计，但性能潜力需 Job System 和 Burst 解锁。
-  
+  ![Dots](https://github.com/user-attachments/assets/a2eec41f-f1c8-4ef9-b2a8-5221bf7c5328)
+
 ## 📎 延伸阅读
 
 - [Unity 官方 DOTS 文档](https://docs.unity3d.com/Packages/com.unity.entities@latest/)
