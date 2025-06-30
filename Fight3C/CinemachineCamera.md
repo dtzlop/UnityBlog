@@ -1,7 +1,7 @@
 # 🎥 Cinemachine 相机类型作用
 
 ---
-
+![Cinemachine](https://github.com/user-attachments/assets/47d64b30-b5f0-4d8a-9e28-68d6f0e23ae4)
 ## 🎯 Targeted Cameras（目标跟随类）
 
 用于摄像机自动追踪或对准目标，适用于大多数游戏类型。
@@ -75,4 +75,4 @@
 ---
 
 
-![Cinemachine](https://github.com/user-attachments/assets/47d64b30-b5f0-4d8a-9e28-68d6f0e23ae4)
+
