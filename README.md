@@ -34,10 +34,18 @@
 ## Unity Assets Management
 - [资源管理-Ab包](Assets/AssetBundle.md)
 
+## Unity Fight 3C
+- [Character](Assets/Fight/Character.md)
+- [Camera](Assets/Camera.md)
+- [Controller](Assets/Controller.md)
 
-## Unity Behavior Control System
-- [FSM有限状态机](BehaviorControl/FSM.md)
-- [行为树](BehaviorControl/BehaviorTree.md)
+## Unity AI
+- [感知系统](AI/Perception.md)
+- [状态黑板](AI/Blackboard.md)
+- [决策系统](AI/DecisionMaking.md)
+- [技能系统](AI/Skill.md)
+- [寻路](AI/Navigation.md)
+
 ## Algorithm
 - [空间算法](Algorithm/SpatialPartitioning.md)
 - [排序算法](Algorithm/Sorting.md)
