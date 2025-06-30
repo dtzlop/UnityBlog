@@ -36,7 +36,7 @@
 
 ## Unity Fight 3C
 - [Character](Assets/Fight/Character.md)
-- [Camera](Assets/Camera.md)
+- [Camera](Fight3C/CinemachineCamera.md)
 - [Controller](Assets/Controller.md)
 
 ## Unity AI
