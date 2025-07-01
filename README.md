@@ -47,7 +47,7 @@
 - [寻路](AI/Navigation.md)
 
 ## Unity Algorithm
-- [空间算法](Algorithm/SpatialPartitioning.md)
+
 - [排序算法](Algorithm/Sorting.md)
 
 
