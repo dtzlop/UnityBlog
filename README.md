@@ -35,7 +35,7 @@
 - [资源管理-Ab包](Assets/AssetBundle.md)
 
 ## Unity Fight 3C
-- [Character](Assets/Fight/Character.md)
+- [Character](Assets/Fight3C/Character.md)
 - [Camera](Fight3C/CinemachineCamera.md)
 - [Controller](Assets/Controller.md)
 
