@@ -36,7 +36,7 @@
 
 ## Unity Fight
 - [Fight3C](Fight3C/Fight3C.md)
-- [Camera](Fight3C/CinemachineCamera.md)
+- [CinemachineCamera](Fight3C/CinemachineCamera.md)
   
 
 ## Unity AI
