@@ -68,9 +68,6 @@ stateMachine.Update();
 
 
 
-
-
-
 # 🌲 Unity 行为树（Behavior Tree）概述
 
 ---
@@ -132,23 +129,8 @@ stateMachine.Update();
 
 ---
 
-## 📊 三、执行流程示意图
 
-```text
-[Selector]
- ├── [Condition: InAttackRange?]
- ├── [Action: Attack]
- └── [Action: MoveToTarget]
-```
-
-执行顺序：
-
-- 如果在攻击范围内，就攻击；
-- 否则尝试靠近目标。
-
----
-
-## 💡 四、行为树实战示例
+## 💡 四、流程演示
 
 ```text
 [Sequence]
@@ -175,9 +157,5 @@ stateMachine.Update();
 | 优点        | 简洁、高效、执行逻辑简单           | 灵活扩展、适合复杂 AI 行为建模          |
 | 缺点        | 状态爆炸、难以拆分行为逻辑         | Tick 递归执行，性能需关注                |
 | 推荐用途    | 技能流程、UI状态、简单角色切换     | 高智能敌人、Boss、NPC交互、AI系统       |
-
-
-
-
  
 --- 
