@@ -34,10 +34,10 @@
 ## Unity Assets Management
 - [资源管理-Ab包](Assets/AssetBundle.md)
 
-## Unity Fight 3C
-- [Character](Assets/Fight3C/Character.md)
+## Unity Fight
+- [Fight3C](Fight3C/Fight3C.md)
 - [Camera](Fight3C/CinemachineCamera.md)
-- [Controller](Assets/Controller.md)
+  
 
 ## Unity AI
 - [感知系统](AI/Perception.md)
