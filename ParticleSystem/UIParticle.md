@@ -52,4 +52,5 @@ Unity 原生的 ParticleSystem 无法直接在 UI（Canvas）中显示，因为�
 ---
 
 https://github.com/mob-sakai/ParticleEffectForUGUI
+---
 ![P](https://github.com/user-attachments/assets/eb7b6bb8-2471-4fc1-b490-6aec31661da6)
