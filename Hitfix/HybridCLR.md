@@ -1,69 +1,83 @@
-# HybridCLR 在 MMO 项目中的完整热更流程讲解
-plaintext
-复制
-编辑
-## 🧩 一、MMO 项目热更代码结构设计
+# HybridCLR热更最佳实践（MMO项目）
 
-MMO 热更新逻辑复杂，建议使用 **模块 + 状态机** 架构，并以 **分层解耦** 为核心设计原则：
-plaintext
-复制
-编辑
+## 目录
+- [一、MMO项目热更代码结构设计（推荐方案）](#一mmo项目热更代码结构设计推荐方案)
+- [二、热更启动流程（完整流程图）](#二热更启动流程完整流程图)
+- [三、各层职责详解（热更代码）](#三各层职责详解热更代码)
+  - [1. HotfixEntry（热更入口）](#1-hotfixentry热更入口)
+  - [2. ModuleManager（模块管理器）](#2-modulemanager模块管理器)
+  - [3. Procedure状态机（流程控制）](#3-procedure状态机流程控制)
+  - [4. UI系统（UI热更结构）](#4-ui系统ui热更结构)
+  - [5. 网络协议模块（Net）](#5-网络协议模块net)
+  - [6. 桥接逻辑（MonoBridge）](#6-桥接逻辑monobridge)
+- [四、构建流程（HybridCLR热更打包）](#四构建流程hybridclr热更打包)
+- [五、MMO项目中的注意事项](#五mmo项目中的注意事项)
+- [六、总结：MMO + HybridCLR最佳实践](#六总结mmo--hybridclr最佳实践)
+
+---
+
+## 一、MMO项目热更代码结构设计（推荐方案）
+MMO热更新逻辑复杂，建议使用**模块 + 状态机**架构，并以**分层解耦**为核心设计原则。以下是推荐的代码结构：
 Assets/
 ├── Scripts/
 │   ├── Main/                    // 主包：启动逻辑
-│   ├── Framework/               // 主包：资源、网络、UI 框架等
-│   ├── Bridge/                  // 主包：MonoBridge 桥接类
+│   ├── Framework/              // 主包：资源、网络、UI框架等
+│   ├── Bridge/                 // 主包：MonoBridge桥接类
 ├── Hotfix/
-│   ├── Entry/                   // 热更入口 HotfixEntry
-│   ├── Procedure/               // 状态流程模块（登录、选角、战斗等）
-│   ├── UI/                      // 界面逻辑（非 Mono）
-│   ├── Gameplay/                // 战斗、技能、怪物AI
-│   ├── Net/                     // 网络协议、事件分发
-│   ├── Data/                    // 配置、模型数据
-│   ├── Module/                  // 功能模块（任务、背包、角色等）
-│   └── Generated/               // 自动生成（配置、协议）
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-## 🚀 二、热更启动流程（完整流程图）
-plaintext
-复制
-编辑
-[主工程 Mono 启动 GameMain.cs]
-        ↓
-[加载 HybridCLR 热更 DLL]
-        ↓
-[HotfixEntry.Start()] → 初始化环境（事件系统 / 配置表 / 网络管理）
-        ↓
-[注册模块 ModuleManager.Register(...)]
-        ↓
-[进入状态机 ProcedureManager.ChangeTo<ProcedureLogin>()]
-        ↓
-[状态流程驱动 UI + 网络]
-        ↓
-[进入角色 → 场景加载 → 战斗流程]
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-## 🧠 三、各层职责详解（热更代码）
+│   ├── Entry/                  // 热更入口HotfixEntry
+│   ├── Procedure/              // 状态流程模块（登录、选角、战斗等）
+│   ├── UI/                     // 界面逻辑（非Mono）
+│   ├── Gameplay/               // 战斗、技能、怪物AI
+│   ├── Net/                    // 网络协议、事件分发
+│   ├── Data/                   // 配置、模型数据
+│   ├── Module/                 // 功能模块（任务、背包、角色等）
+│   └── Generated/              // 自动生成（配置、协议）
 
-### ✅ 1. HotfixEntry（热更入口）
-plaintext
+text
+
+收起
+
+自动换行
+
 复制
-编辑
+---
+
+## 二、热更启动流程（完整流程图）
+热更启动流程清晰地展示了从主工程启动到热更逻辑运行的全过程：
+[主工程Mono启动GameMain.cs]
+↓
+[加载HybridCLR热更DLL]
+↓
+[HotfixEntry.Start()] → 初始化环境（事件系统 / 配置表 / 网络管理）
+↓
+[注册模块ModuleManager.Register(...)]
+↓
+[进入状态机ProcedureManager.ChangeTo<procedurelogin>()]
+↓
+[状态流程驱动UI + 网络]
+↓
+[进入角色 → 场景加载 → 战斗流程]</procedurelogin>
+
+text
+
+收起
+
+自动换行
+
+复制
+---
+
+## 三、各层职责详解（热更代码）
+
+### 1. HotfixEntry（热更入口）
+热更入口负责初始化环境并启动主流程：
+
+```csharp
 public static class HotfixEntry
 {
     public static void Start()
     {
-        Log("HybridCLR 热更启动");
+        Log("HybridCLR热更启动");
 
         // 初始化公共系统
         EventSystem.Init();
@@ -79,19 +93,16 @@ public static class HotfixEntry
         ProcedureManager.ChangeTo<ProcedureLogin>();
     }
 }
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-### ✅ 2. ModuleManager（模块管理器）
+2. ModuleManager（模块管理器）
+模块管理器用于集中注册和管理MMO中的功能模块，支持分离更新：
 
-MMO 中一般会有几十个功能模块，采用集中注册 + 分离更新：
-plaintext
+csharp
+
+收起
+
+自动换行
+
 复制
-编辑
 public interface IModule
 {
     void OnInit();
@@ -118,25 +129,21 @@ public static class ModuleManager
             m.OnUpdate();
     }
 }
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-### ✅ 3. Procedure 状态机（流程控制）
+3. Procedure状态机（流程控制）
+状态机采用FSM方式组织流程，常见状态包括：
 
-状态流程建议使用类似 FSM 的方式组织：
+ProcedureLaunch
+ProcedureLogin
+ProcedureSelectCharacter
+ProcedureEnterWorld
+ProcedureBattle
+csharp
 
-- ProcedureLaunch  
-- ProcedureLogin  
-- ProcedureSelectCharacter  
-- ProcedureEnterWorld  
-- ProcedureBattle  
-plaintext
+收起
+
+自动换行
+
 复制
-编辑
 public interface IProcedure
 {
     void OnEnter();
@@ -157,19 +164,16 @@ public static class ProcedureManager
 
     public static void Update() => _cur?.OnUpdate();
 }
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-### ✅ 4. UI 系统（UI热更结构）
+4. UI系统（UI热更结构）
+UI逻辑通过配置和绑定实现，避免直接挂载Mono脚本：
 
-热更中不建议直接挂 Mono UI 脚本，而是采用配置 + 绑定：
-plaintext
+csharp
+
+收起
+
+自动换行
+
 复制
-编辑
 public class UI_Login : IUIWindow
 {
     public void OnOpen()
@@ -182,20 +186,16 @@ public class UI_Login : IUIWindow
         NetworkManager.Send(new ReqLogin(...));
     }
 }
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-### ✅ 5. 网络协议模块（Net）
+5. 网络协议模块（Net）
+网络模块使用自动生成工具（如ProtoBuf、MessagePack）统一管理协议：
 
-使用自动生成工具（如 ProtoBuf、MessagePack）  
-统一管理注册、分发、发送：
-plaintext
+csharp
+
+收起
+
+自动换行
+
 复制
-编辑
 public static class NetworkManager
 {
     public static void Connect() { ... }
@@ -212,19 +212,16 @@ public static class NetworkManager
         MessageDispatcher.Dispatch(msg);
     }
 }
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-### ✅ 6. 桥接逻辑（MonoBridge）
+6. 桥接逻辑（MonoBridge）
+桥接层将热更脚本与主包MonoBehaviour连接：
 
-热更脚本无法挂到场景，需要桥接：
-plaintext
+csharp
+
+收起
+
+自动换行
+
 复制
-编辑
 public class MonoBridge : MonoBehaviour
 {
     private IHotBehaviour _hotScript;
@@ -238,55 +235,40 @@ public class MonoBridge : MonoBehaviour
 
     void Update() => _hotScript?.OnUpdate();
 }
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-## 🧪 四、构建流程（HybridCLR 热更打包）
+四、构建流程（HybridCLR热更打包）
+自动化打包步骤如下：
 
-自动化打包步骤：
-plaintext
+text
+
+收起
+
+自动换行
+
 复制
-编辑
-1. HybridCLR.BuildTool → CompileDll → 生成 Hotfix.dll
-2. CopyHotUpdateDlls → 拷贝到 StreamingAssets
+1. HybridCLR.BuildTool → CompileDll → 生成Hotfix.dll
+2. CopyHotUpdateDlls → 拷贝到StreamingAssets
 3. Strip AOT + link.xml → 保留泛型引用
 4. Addressables.Build → 构建资源包
-5. 推送到远程 CDN
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-## ⚠️ 五、MMO 项目中的注意事项
+5. 推送到远程CDN
+五、MMO项目中的注意事项
+以下是MMO项目中需特别关注的要点：
 
-| 项目       | 建议                                         |
-|------------|----------------------------------------------|
-| 泛型保留   | 所有热更中用到的泛型都要记录到 AOTGenericReference.cs |
-| 模块拆分   | 每个功能（任务、角色、背包）独立一个类，便于维护与增量热更 |
-| UI 解耦    | UI逻辑全部热更中实现，主包不留 UI 脚本       |
-| 配置表热更 | 全部 json 放入 Addressables，支持远程拉取替换 |
-| 代码热更   | 建议 DLL + PDB 同时打包，保留调试能力       |
-plaintext
-复制
-编辑
----
-plaintext
-复制
-编辑
-## 🎯 六、总结：MMO + HybridCLR 最佳实践
 
-| 模块       | 热更支持 | 热更职责说明                   |
-|------------|----------|-------------------------------|
-| 主流程     | ✅        | Login → 选角 → 战斗状态流转   |
-| UI 逻辑    | ✅        | 界面生命周期、按钮响应         |
-| 网络协议   | ✅        | 自动生成、消息收发分发         |
-| 功能模块   | ✅        | 任务、邮件、背包、活动等       |
-| 战斗系统   | ✅        | AI、技能系统、表现驱动         |
-| 配置表     | ✅        | json/lua 数据热加载            |
-| 桥接层     | ❌        | Mono 脚本适配（主包）          |
+项目	建议
+泛型保留	所有热更中用到的泛型都要记录到AOTGenericReference.cs
+模块拆分	每个功能（任务、角色、背包）独立一个类，便于维护与增量热更
+UI解耦	UI逻辑全部热更中实现，主包不留UI脚本
+配置表热更	全部json放入Addressables，支持远程拉取替换
+代码热更	建议DLL + PDB同时打包，保留调试能力
+六、总结：MMO + HybridCLR最佳实践
+以下是各模块在热更中的职责分配：
+
+
+模块	热更	热更职责
+主流程	✅	Login → 选角 → 战斗状态流转
+UI逻辑	✅	界面生命周期、按钮响应
+网络协议	✅	自动生成、消息收发分发
+功能模块	✅	任务、邮件、背包、活动等
+战斗系统	✅	AI、技能系统、表现驱动
+配置表	✅	json/lua数据热加载
+桥接层	❌	Mono脚本适配（主包）
