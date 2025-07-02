@@ -2,7 +2,7 @@
 
 ---
 
-## 1` FSM（有限状态机）状态机 深入解析
+## 1. FSM（有限状态机）状态机 深入解析
 
 ### 原理与结构
 - FSM 由一组**状态（State）**和**状态转换（Transition）**组成。
@@ -28,13 +28,13 @@ public class HeroFSM {
 
     public void Update() {
         switch (currentState) {
-            case HeroState`Idle:
+            case HeroState.Idle:
                 CheckTransitionToMoveOrAttack();
                 break;
-            case HeroState`Move:
+            case HeroState.Move:
                 MoveLogic();
                 break;
-            case HeroState`Attack:
+            case HeroState.Attack:
                 AttackLogic();
                 break;
             // ```
@@ -51,7 +51,7 @@ public class HeroFSM {
 
 ---
 
-## 2` 行为树（Behavior Tree） 深入解析
+## 2. 行为树（Behavior Tree） 深入解析
 
 ### 设计思想
 - 行为树通过树形结构把复杂的 AI 行为拆分成多个节点。
@@ -83,11 +83,11 @@ public class Selector : BTNode {
     private List<BTNode> children;
     public override NodeState Tick() {
         foreach (var child in children) {
-            var result = child`Tick();
-            if (result == NodeState`Success) return NodeState`Success;
-            if (result == NodeState`Running) return NodeState`Running;
+            var result = child.Tick();
+            if (result == NodeState.Success) return NodeState.Success;
+            if (result == NodeState.Running) return NodeState.Running;
         }
-        return NodeState`Failure;
+        return NodeState.Failure;
     }
 }
 ```
@@ -100,7 +100,7 @@ public class Selector : BTNode {
 
 ---
 
-## 3` 权重 AI 深入解析
+## 3. 权重 AI 深入解析
 
 ### 基本思路
 - 给所有可能的动作或策略赋予权重（通常是浮点数）。
@@ -121,16 +121,16 @@ public class Selector : BTNode {
 ```csharp
 float EvaluateAttackWeight() {
     float weight = 0f;
-    weight += (1 - hero`HealthPercent) * 50;  // 低血量攻击意愿降低
+    weight += (1 - hero.HealthPercent) * 50;  // 低血量攻击意愿降低
     weight += DistanceToEnemy() < 5 ? 30 : 0;  // 近距离优先攻击
     weight -= SkillOnCooldown() ? 20 : 0;     // 技能冷却降低权重
-    return Mathf`Clamp(weight, 0, 100);
+    return Mathf.Clamp(weight, 0, 100);
 }
 ```
 
 ---
 
-## 4` 适用场景总结与融合应用
+## 4. 适用场景总结与融合应用
 
 ### FSM
 - **适用场景**：明确、离散的动作和状态控制，如基础移动、攻击、受击、死亡。
@@ -155,7 +155,7 @@ float EvaluateAttackWeight() {
 
 ---
 
-## 5` 总结
+## 5. 总结
 
 | 技术       | 优点                               | 缺点                               | 典型应用                             |
 |------------|----------------------------------|----------------------------------|----------------------------------|
