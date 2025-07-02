@@ -47,7 +47,7 @@ public class HeroFSM {
         EnterState(newState);
     }
 }
-``
+```
 
 ---
 
@@ -90,7 +90,7 @@ public class Selector : BTNode {
         return NodeState`Failure;
     }
 }
-``
+```
 
 ### 行为树在 MOBA 中的应用
 - **技能释放判断**：优先判断致命控制技、逃生技，再判断普通攻击。
@@ -126,7 +126,7 @@ float EvaluateAttackWeight() {
     weight -= SkillOnCooldown() ? 20 : 0;     // 技能冷却降低权重
     return Mathf`Clamp(weight, 0, 100);
 }
-``
+```
 
 ---
 
