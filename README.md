@@ -31,8 +31,10 @@
 - [UI如何显示粒子特效](ParticleSystem//UIParticle.md)
 
  
-## Unity Assets Management
-- [资源管理-Ab包](Assets/AssetBundle.md)
+## Unity HotFix
+- [AssetBundle](Assets/AssetBundle.md)
+- [HybridCLR](Hotfix/HybridCLR.md)
+ 
 
 ## Unity Fight
 - [Fight3C](Fight3C/Fight3C.md)
