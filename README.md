@@ -8,6 +8,8 @@
   
 ## Programming Language
 - [CSharp](Language/CSharp.md)
+- [Xlua](Language/Xlua.md)
+- [Ts](Language/Ts.md)
   
 ## Unity Component
 - [摄像机](UnityComponent/Camera.md)
