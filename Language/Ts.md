@@ -1,14 +1,13 @@
-# TypeScript 10个重点语法知识总结
+# TypeScript 游戏开发中常用的20个语法总结
 
 ---
 
 ### 1. 类型注解（Type Annotation）
 
 ```typescript
-let username: string = "Alice";
-
-function greet(name: string): void {
-  console.log("Hello, " + name);
+let health: number = 100;
+function damage(amount: number): void {
+  health -= amount;
 }
 ```
 
@@ -17,19 +16,14 @@ function greet(name: string): void {
 ### 2. 接口（Interface）
 
 ```typescript
-interface Person {
-  name: string;
-  age: number;
-  greet(): void;
+interface Vector2 {
+  x: number;
+  y: number;
 }
 
-const user: Person = {
-  name: "Bob",
-  age: 30,
-  greet() {
-    console.log("Hi, I'm " + this.name);
-  }
-};
+function move(position: Vector2, delta: Vector2): Vector2 {
+  return { x: position.x + delta.x, y: position.y + delta.y };
+}
 ```
 
 ---
@@ -37,30 +31,26 @@ const user: Person = {
 ### 3. 联合类型（Union Types）
 
 ```typescript
-let value: string | number;
+type Input = "up" | "down" | "left" | "right";
 
-value = "hello";
-value = 123;
+function handleInput(key: Input) {
+  // 根据输入处理
+}
 ```
 
 ---
 
-### 4. 交叉类型（Intersection Types）
+### 4. 枚举（Enum）
 
 ```typescript
-interface A {
-  a: string;
-}
-interface B {
-  b: number;
+enum GameState {
+  Loading,
+  Playing,
+  Paused,
+  GameOver
 }
 
-type C = A & B;
-
-const obj: C = {
-  a: "foo",
-  b: 42
-};
+let state: GameState = GameState.Loading;
 ```
 
 ---
@@ -68,11 +58,19 @@ const obj: C = {
 ### 5. 泛型（Generics）
 
 ```typescript
-function identity<T>(arg: T): T {
-  return arg;
+class Pool<T> {
+  private items: T[] = [];
+
+  add(item: T) {
+    this.items.push(item);
+  }
+
+  get(): T | undefined {
+    return this.items.pop();
+  }
 }
 
-let output = identity<string>("myString");
+const bulletPool = new Pool<Bullet>();
 ```
 
 ---
@@ -80,57 +78,46 @@ let output = identity<string>("myString");
 ### 6. 类型别名（Type Aliases）
 
 ```typescript
-type ID = string | number;
+type Position = { x: number; y: number };
 
-let userId: ID = 123;
-userId = "abc123";
+function spawnEnemy(pos: Position) {
+  // 生成敌人
+}
 ```
 
 ---
 
-### 7. 枚举（Enum）
+### 7. 可选属性（Optional Properties）
 
 ```typescript
-enum Direction {
-  Up,
-  Down,
-  Left,
-  Right
+interface PlayerConfig {
+  name: string;
+  level?: number;  // 可选等级
 }
-
-let dir: Direction = Direction.Up;
 ```
 
 ---
 
-### 8. 类型断言（Type Assertion）
+### 8. 交叉类型（Intersection Types）
 
 ```typescript
-let someValue: any = "this is a string";
+interface Renderable {
+  render(): void;
+}
 
-let strLength: number = (someValue as string).length;
+interface Updatable {
+  update(deltaTime: number): void;
+}
+
+type Entity = Renderable & Updatable;
 ```
 
 ---
 
-### 9. 可选属性（Optional Properties）
+### 9. 类型断言（Type Assertion）
 
 ```typescript
-interface SquareConfig {
-  color?: string;
-  width?: number;
-}
-
-function createSquare(config: SquareConfig): {color: string; area: number} {
-  let newSquare = {color: "white", area: 100};
-  if (config.color) {
-    newSquare.color = config.color;
-  }
-  if (config.width) {
-    newSquare.area = config.width * config.width;
-  }
-  return newSquare;
-}
+let element = document.getElementById("gameCanvas") as HTMLCanvasElement;
 ```
 
 ---
@@ -138,18 +125,141 @@ function createSquare(config: SquareConfig): {color: string; area: number} {
 ### 10. 函数重载（Function Overloads）
 
 ```typescript
-function pickCard(x: {suit: string; card: number}[]): number;
-function pickCard(x: number): {suit: string; card: number};
+function createEntity(name: string): Entity;
+function createEntity(name: string, id: number): Entity;
 
-function pickCard(x: any): any {
-  if (typeof x === "object") {
-    let pickedCard = Math.floor(Math.random() * x.length);
-    return pickedCard;
-  } else if (typeof x === "number") {
-    let suits = ["hearts", "spades", "clubs", "diamonds"];
-    return {suit: suits[Math.floor(x / 13)], card: x % 13};
+function createEntity(name: string, id?: number): Entity {
+  // 实现
+  return {} as Entity;
+}
+```
+
+---
+
+### 11. 元组类型（Tuple Types）
+
+```typescript
+type ColorRGBA = [number, number, number, number];
+
+const red: ColorRGBA = [255, 0, 0, 1];
+```
+
+---
+
+### 12. 类型守卫（Type Guards）
+
+```typescript
+function isPlayer(entity: Entity): entity is Player {
+  return (entity as Player).score !== undefined;
+}
+```
+
+---
+
+### 13. 索引签名（Index Signatures）
+
+```typescript
+interface InputState {
+  [key: string]: boolean;
+}
+
+const keysPressed: InputState = {
+  "ArrowUp": false,
+  "ArrowDown": true,
+};
+```
+
+---
+
+### 14. 抽象类（Abstract Classes）
+
+```typescript
+abstract class GameObject {
+  abstract update(deltaTime: number): void;
+  abstract render(): void;
+}
+```
+
+---
+
+### 15. Promise 和异步（Promise & Async/Await）
+
+```typescript
+async function loadAsset(url: string): Promise<Image> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject();
+    img.src = url;
+  });
+}
+```
+
+---
+
+### 16. 只读属性（Readonly）
+
+```typescript
+interface Config {
+  readonly maxPlayers: number;
+}
+```
+
+---
+
+### 17. 装饰器（Decorators）
+
+```typescript
+function logMethod(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+  const original = descriptor.value;
+  descriptor.value = function(...args: any[]) {
+    console.log(`Calling ${propertyKey} with`, args);
+    return original.apply(this, args);
   }
 }
+
+class Player {
+  @logMethod
+  move(x: number, y: number) {
+    // 移动玩家
+  }
+}
+```
+
+---
+
+### 18. 非空断言操作符（Non-null Assertion Operator）
+
+```typescript
+const gameCanvas = document.getElementById("gameCanvas")! as HTMLCanvasElement;
+```
+
+---
+
+### 19. 映射类型（Mapped Types）
+
+```typescript
+type Partial<T> = {
+  [P in keyof T]?: T[P];
+};
+
+interface Enemy {
+  health: number;
+  speed: number;
+}
+
+const partialEnemy: Partial<Enemy> = { health: 50 };
+```
+
+---
+
+### 20. 条件类型（Conditional Types）
+
+```typescript
+type IsFunction<T> = T extends (...args: any[]) => any ? true : false;
+
+type Check = IsFunction<() => void>; // true
+type Check2 = IsFunction<number>;   // false
 ```
 
 ---
