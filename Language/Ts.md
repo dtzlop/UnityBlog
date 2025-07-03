@@ -1,4 +1,4 @@
-# TypeScript 游戏开发常用语法
+# TypeScript 游戏开发常用语法总结
 
 ---
 
