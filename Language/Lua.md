@@ -1,4 +1,4 @@
-##1. Lua面向对象设计：元表实现继承和多态
+#1. Lua面向对象设计：元表实现继承和多态
 ```lua
 local BaseClass = {}
 BaseClass.__index = BaseClass
@@ -33,7 +33,7 @@ local sub = SubClass:new("sub_obj", 10)
 sub:PrintName() -- SubClass: sub_obj, level=10
 ```
 
-##2. 绑定C#接口并优化跨语言调用性能
+#2. 绑定C#接口并优化跨语言调用性能
 ```lua
 local player = CS.Player()
 local damageFunc = player.Damage -- 缓存方法，避免多次查找
@@ -45,7 +45,7 @@ end
 -- 另外使用delegate绑定事件，减少委托创建
 ```
 
-##3. Lua协程+Unity协程混合异步设计
+#3. Lua协程+Unity协程混合异步设计
 ```lua
 function WaitSeconds(seconds)
 local co = coroutine.running()
@@ -62,7 +62,7 @@ end
 coroutine.wrap(AttackSequence)()
 ```
 
-##4. 热更新脚本结构和状态保护
+#4. 热更新脚本结构和状态保护
 ```lua
 local Hotfix = {}
 
@@ -75,7 +75,7 @@ local oldInstance = GetOldInstance()
 setmetatable(oldInstance, {__index = Hotfix})
 ```
 
-##5. 性能关键点：减少临时table，字符串连接优化
+#5. 性能关键点：减少临时table，字符串连接优化
 ```lua
 local sb = {} -- 字符串缓存表
 for i=1,1000 do
@@ -84,7 +84,7 @@ end
 local result = table.concat(sb, ",") -- 高效拼接字符串
 ```
 
-##6. 事件与消息系统设计（发布订阅）
+#6. 事件与消息系统设计（发布订阅）
 ```lua
 local EventSystem = {}
 
@@ -111,7 +111,7 @@ es:Register("OnDamage", function(dmg) print("收到伤害", dmg) end)
 es:Dispatch("OnDamage", 10)
 ```
 
-##7. 数据同步设计：Lua表和C##对象双向绑定
+#7. 数据同步设计：Lua表和C##对象双向绑定
 ```lua
 local luaData = {hp=100, mp=50}
 CS.PlayerData:SetFromTable(luaData) -- C##更新
@@ -119,7 +119,7 @@ CS.PlayerData:SetFromTable(luaData) -- C##更新
 local syncData = CS.PlayerData:GetToTable() -- Lua获取同步数据
 ```
 
-##8. Lua模块管理和自动热更加载
+#8. Lua模块管理和自动热更加载
 ```lua
 -- 动态卸载旧模块
 package.loaded["moduleName"] = nil
@@ -127,7 +127,7 @@ package.loaded["moduleName"] = nil
 local moduleName = require("moduleName")
 ```
 
-##9. 错误捕获和日志收集方案
+#9. 错误捕获和日志收集方案
 ```lua
 local function safe_call(f, ...)
 local ok, err = pcall(f, ...)
@@ -141,7 +141,7 @@ error("异常测试")
 end)
 ```
 
-##10. 多人游戏状态同步架构思考
+#10. 多人游戏状态同步架构思考
 ```lua
 local StateMachine = {}
 
