@@ -1,4 +1,4 @@
-# TypeScript 游戏开发常用语法总结（含点击跳转目录）
+# TypeScript 游戏开发常用语法
 
 ---
 
@@ -289,4 +289,3 @@ type Check2 = IsFunction<number>;   // false
 
 ---
 
-复制后去掉标题前的反斜杠``即可恢复正常 Markdown，并且目录链接能跳转。
