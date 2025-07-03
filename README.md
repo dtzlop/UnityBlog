@@ -7,7 +7,7 @@
   
 ## Programming Language
 - [CSharp](Blog/Language/CSharp.md)
-- [Xlua](Blog/Language/Xlua.md)
+- [Xlua](Blog/Language/XLua.md)
 - [Ts](Blog/Language/Ts.md)
   
 ## Unity Component
