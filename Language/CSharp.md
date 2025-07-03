@@ -147,7 +147,7 @@ IEnumerator LoadAssetBundleAsync(string bundleUrl, string assetName)
 
     bundle.Unload(false);
 }
-``
+```
 
 ---
 
