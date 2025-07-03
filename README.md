@@ -36,6 +36,7 @@
 ## Unity Hotfix
 - [AssetBundle](Assets/AssetBundle.md)
 - [HybridCLR](Hotfix/HybridCLR.md)
+- [YooAssets](Hotfix/YooAssets.md)
  
 
 ## Unity Fight
