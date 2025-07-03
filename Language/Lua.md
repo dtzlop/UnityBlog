@@ -1,156 +1,282 @@
-# 1. Lua面向对象设计：元表实现继承和多态
-```lua
-local BaseClass = {}
-BaseClass.__index = BaseClass
+# XLua 常用语法总结
 
-function BaseClass:new(name)
-local obj = setmetatable({}, self)
-obj.name = name or "base"
-return obj
-end
+---
 
-function BaseClass:PrintName()
-print("BaseClass: " .. self.name)
-end
+## 目录
 
-local SubClass = setmetatable({}, BaseClass)
-SubClass.__index = SubClass
+1. [Lua 和 C# 交互基础](#1-lua-和-c-交互基础)  
+2. [Lua 面向对象设计](#2-lua-面向对象设计)  
+3. [C# 调用 Lua 函数](#3-c-调用-lua-函数)  
+4. [Lua 调用 C# 方法](#4-lua-调用-c-方法)  
+5. [Lua 协程在 XLua 中应用](#5-lua-协程在-xlua-中应用)  
+6. [Lua 表（table）与 C# 字典转换](#6-lua-表table与-c-字典转换)  
+7. [Lua 垃圾回收与内存管理](#7-lua-垃圾回收与内存管理)  
+8. [XLua 热更新实现原理](#8-xlua-热更新实现原理)  
+9. [Lua 中的元表与元方法](#9-lua-中的元表与元方法)  
+10. [Lua 中的闭包与函数作用域](#10-lua-中的闭包与函数作用域)  
+11. [XLua 多线程与协程结合](#11-xlua-多线程与协程结合)  
+12. [Lua 与 Unity 事件系统结合](#12-lua-与-unity-事件系统结合)  
+13. [Lua 调用 Unity API 性能优化](#13-lua-调用-unity-api-性能优化)  
+14. [XLua Delegate 绑定技巧](#14-xlua-delegate-绑定技巧)  
+15. [Lua 字符串处理技巧](#15-lua-字符串处理技巧)  
+16. [Lua 模块化开发与require机制](#16-lua-模块化开发与require机制)  
+17. [Lua 断言与错误处理](#17-lua-断言与错误处理)  
+18. [Lua Table 序列化与反序列化](#18-lua-table-序列化与反序列化)  
+19. [Lua 调试技巧与日志管理](#19-lua-调试技巧与日志管理)  
+20. [XLua 性能调优实战](#20-xlua-性能调优实战)  
 
-function SubClass:new(name, level)
-local obj = BaseClass.new(self, name)
-obj.level = level or 1
-return obj
-end
+---
 
-function SubClass:PrintName()
-print("SubClass: " .. self.name .. ", level=" .. self.level)
-end
+## 1. Lua 和 C# 交互基础
 
-local base = BaseClass:new("base_obj")
-base:PrintName() -- BaseClass: base_obj
-
-local sub = SubClass:new("sub_obj", 10)
-sub:PrintName() -- SubClass: sub_obj, level=10
+```csharp
+// C#注册Lua环境并加载脚本
+LuaEnv luaenv = new LuaEnv();
+luaenv.DoString("print('Hello from Lua')");
 ```
 
-# 2. 绑定C#接口并优化跨语言调用性能
-```lua
-local player = CS.Player()
-local damageFunc = player.Damage -- 缓存方法，避免多次查找
+---
 
-for i=1,10 do
-damageFunc(player, 10) -- 调用时带self参数
+## 2. Lua 面向对象设计
+
+```lua
+-- 简单的OOP实现
+local Class = {}
+Class.__index = Class
+
+function Class:new(value)
+    local obj = setmetatable({}, self)
+    obj.value = value
+    return obj
 end
 
--- 另外使用delegate绑定事件，减少委托创建
+function Class:getValue()
+    return self.value
+end
+
+local instance = Class:new(10)
+print(instance:getValue())
 ```
 
-# 3. Lua协程+Unity协程混合异步设计
-```lua
-function WaitSeconds(seconds)
-local co = coroutine.running()
-CS.UnityEngine.MonoBehaviour.StartCoroutine(CS.UnityEngine.WaitForSeconds(seconds))
-coroutine.yield()
-end
+---
 
-function AttackSequence()
-print("开始攻击")
-WaitSeconds(0.5)
-print("攻击释放")
-end
+## 3. C# 调用 Lua 函数
 
-coroutine.wrap(AttackSequence)()
+```csharp
+LuaEnv luaenv = new LuaEnv();
+luaenv.DoString("function Add(a, b) return a + b end");
+var add = luaenv.Global.Get<LuaFunction>("Add");
+object[] result = add.Call(1, 2);
+Debug.Log(result[0]); // 输出3
 ```
 
-# 4. 热更新脚本结构和状态保护
+---
+
+## 4. Lua 调用 C# 方法
+
 ```lua
-local Hotfix = {}
-
-function Hotfix:OnEnter()
-print("热更后的状态进入")
-end
-
--- 运行时调用旧实例调用新逻辑
-local oldInstance = GetOldInstance()
-setmetatable(oldInstance, {__index = Hotfix})
+CS.UnityEngine.Debug.Log("调用C#方法打印日志")
 ```
 
-# 5. 性能关键点：减少临时table，字符串连接优化
+---
+
+## 5. Lua 协程在 XLua 中应用
+
 ```lua
-local sb = {} -- 字符串缓存表
-for i=1,1000 do
-sb[# # sb+1] = tostring(i)
+function WaitAndPrint()
+    coroutine.yield(1)
+    print("1秒后打印")
 end
-local result = table.concat(sb, ",") -- 高效拼接字符串
+
+local co = coroutine.create(WaitAndPrint)
+coroutine.resume(co)
 ```
 
-# 6. 事件与消息系统设计（发布订阅）
-```lua
-local EventSystem = {}
+---
 
-function EventSystem:new()
-local o = {listeners = {}}
-setmetatable(o, {__index = self})
-return o
-end
+## 6. Lua 表(table)与 C# 字典转换
 
-function EventSystem:Register(eventName, listener)
-self.listeners[eventName] = self.listeners[eventName] or {}
-table.insert(self.listeners[eventName], listener)
-end
-
-function EventSystem:Dispatch(eventName, ...)
-local ls = self.listeners[eventName]
-if ls then
-for _, l in ipairs(ls) do l(...) end
-end
-end
-
-local es = EventSystem:new()
-es:Register("OnDamage", function(dmg) print("收到伤害", dmg) end)
-es:Dispatch("OnDamage", 10)
+```csharp
+// Lua table传入C#时自动转为Dictionary<string, object>
+LuaEnv luaenv = new LuaEnv();
+luaenv.DoString(@"
+    tbl = { key1 = 'value1', key2 = 10 }
+");
+var table = luaenv.Global.Get<LuaTable>("tbl");
+var dict = table.Cast<Dictionary<string, object>>();
+Debug.Log(dict["key1"]); // 输出value1
 ```
 
-# 7. 数据同步设计：Lua表和C# # 对象双向绑定
-```lua
-local luaData = {hp=100, mp=50}
-CS.PlayerData:SetFromTable(luaData) -- C# # 更新
+---
 
-local syncData = CS.PlayerData:GetToTable() -- Lua获取同步数据
+## 7. Lua 垃圾回收与内存管理
+
+```csharp
+luaenv.Tick(); // 调用LuaEnv.Tick主动触发GC，避免频繁卡顿
 ```
 
-# 8. Lua模块管理和自动热更加载
-```lua
--- 动态卸载旧模块
-package.loaded["moduleName"] = nil
+---
 
-local moduleName = require("moduleName")
+## 8. XLua 热更新实现原理
+
+```plaintext
+Lua脚本文件动态加载替换，无需重启客户端，热更通过LuaEnv加载新的脚本覆盖旧逻辑。
 ```
 
-# 9. 错误捕获和日志收集方案
+---
+
+## 9. Lua 中的元表与元方法
+
 ```lua
-local function safe_call(f, ...)
-local ok, err = pcall(f, ...)
-if not ok then
-CS.UnityEngine.Debug.LogError("Lua Error: " .. tostring(err))
+local mt = {
+    __add = function(a, b) return a.value + b.value end
+}
+
+local a = setmetatable({value=10}, mt)
+local b = setmetatable({value=20}, mt)
+print(a + b) -- 输出30
+```
+
+---
+
+## 10. Lua 中的闭包与函数作用域
+
+```lua
+function counter()
+    local count = 0
+    return function()
+        count = count + 1
+        return count
+    end
 end
-end
 
-safe_call(function()
-error("异常测试")
-end)
+local c = counter()
+print(c()) -- 1
+print(c()) -- 2
 ```
 
-# 10. 多人游戏状态同步架构思考
+---
+
+## 11. XLua 多线程与协程结合
+
+```plaintext
+利用C#多线程处理计算，结果回传Lua主线程协程，避免阻塞主线程。
+```
+
+---
+
+## 12. Lua 与 Unity 事件系统结合
+
+```csharp
+luaenv.DoString(@"
+    function OnClick()
+        CS.UnityEngine.Debug.Log('按钮被点击')
+    end
+");
+
+button.onClick:AddListener(luaenv.Global.Get<LuaFunction>("OnClick"));
+```
+
+---
+
+## 13. Lua 调用 Unity API 性能优化
+
+```plaintext
+避免频繁跨语言调用，批量数据传递，缓存CS对象，减少GC分配。
+```
+
+---
+
+## 14. XLua Delegate 绑定技巧
+
+```csharp
+public delegate void MyDelegate(int val);
+
+luaenv.DoString(@"
+    function Callback(val)
+        print('收到值:'..val)
+    end
+");
+
+MyDelegate del = luaenv.Global.Get<MyDelegate>("Callback");
+del(100);
+```
+
+---
+
+## 15. Lua 字符串处理技巧
+
 ```lua
-local StateMachine = {}
-
-function StateMachine:OnStateChange(state)
--- 处理状态变更业务
-end
-
-CS.StateSync.OnStateChanged:AddListener(function(state)
-StateMachine:OnStateChange(state)
-end)
+local s = "hello world"
+print(s:sub(1,5)) -- hello
+print(s:gsub("world","XLua")) -- hello XLua
 ```
 
+---
+
+## 16. Lua 模块化开发与require机制
+
+```lua
+local M = {}
+
+function M.say()
+    print("模块方法")
+end
+
+return M
+
+-- 在其他Lua脚本
+local mod = require("模块名")
+mod.say()
+```
+
+---
+
+## 17. Lua 断言与错误处理
+
+```lua
+local function div(a,b)
+    assert(b ~= 0, "除数不能为0")
+    return a / b
+end
+
+print(div(10,0)) -- 报错提示
+```
+
+---
+
+## 18. Lua Table 序列化与反序列化
+
+```lua
+function serialize(tbl)
+    local result = "{"
+    for k,v in pairs(tbl) do
+        result = result..k.."="..v..","
+    end
+    return result.."}"
+end
+```
+
+---
+
+## 19. Lua 调试技巧与日志管理
+
+```lua
+local function log(msg)
+    CS.UnityEngine.Debug.Log("[Lua]"..msg)
+end
+
+log("调试信息")
+```
+
+---
+
+## 20. XLua 性能调优实战
+
+```plaintext
+- 减少Lua-C#交互调用次数  
+- 复用Lua表和委托  
+- 主动调用luaenv.Tick减少GC停顿  
+- 缓存LuaFunction和CS对象引用  
+- 合理使用struct与class互转
+```
