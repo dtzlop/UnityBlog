@@ -1,4 +1,5 @@
 # 1. Lua面向对象设计：元表实现继承和多态
+```
 local BaseClass = {}
 BaseClass.__index = BaseClass
 
@@ -30,9 +31,10 @@ base:PrintName() -- BaseClass: base_obj
 
 local sub = SubClass:new("sub_obj", 10)
 sub:PrintName() -- SubClass: sub_obj, level=10
-
+```
 # 2. 绑定C#接口并优化跨语言调用性能
 -- 方案：减少Lua调用C#次数，缓存常用函数或使用代理
+```
 local player = CS.Player()
 local damageFunc = player.Damage -- 缓存方法，避免多次查找
 
@@ -57,9 +59,10 @@ function AttackSequence()
 end
 
 coroutine.wrap(AttackSequence)()
-
+```
 # 4. 热更新脚本结构和状态保护
 -- 热更脚本只替换业务逻辑函数，不直接替换状态数据
+```
 local Hotfix = {}
 
 function Hotfix:OnEnter()
@@ -69,8 +72,9 @@ end
 -- 运行时调用旧实例调用新逻辑
 local oldInstance = GetOldInstance()
 setmetatable(oldInstance, {__index = Hotfix})
-
+```
 # 5. 性能关键点：减少临时table，字符串连接优化
+```
 local sb = {} -- 字符串缓存表
 for i=1,1000 do
     sb[#sb+1] = tostring(i)
@@ -129,7 +133,7 @@ end)
 -- 将复杂状态数据拆成细粒度状态单元，状态变更通过事件驱动同步
 -- Lua只关心业务逻辑，数据层由C#负责同步和保存
 -- Lua用事件监听实现状态驱动，避免轮询
-
+```
 -- 伪代码
 local StateMachine = {}
 function StateMachine:OnStateChange(state)
@@ -138,3 +142,4 @@ end
 CS.StateSync.OnStateChanged:AddListener(function(state)
     StateMachine:OnStateChange(state)
 end)
+```
