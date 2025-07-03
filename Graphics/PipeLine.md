@@ -131,8 +131,3 @@
 - 面向 PC / 主机高端渲染
 - 支持延迟渲染、光线追踪、PBR、Volumetric 等高级特性
 
-### ✅ 自定义渲染管线（SRP）
-
-- 通过 ScriptableRenderPipeline API 实现完全自定义
-- 可控制所有渲染过程，适合高端项目或引擎开发
-
