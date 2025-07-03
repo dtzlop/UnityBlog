@@ -1,136 +1,358 @@
-# Unity C# 常用语法
+# Unity C# 游戏开发常用语法总结
 
 ---
 
-## 1. 委托与事件（Delegate & Event）
+## 目录
 
-**定义**：委托是方法的引用类型，事件是委托的封装，用于发布-订阅模式。
+1. [事件与委托高级用法](#1-事件与委托高级用法)  
+2. [泛型与泛型约束](#2-泛型与泛型约束)  
+3. [协程高级技巧](#3-协程高级技巧)  
+4. [反射与动态调用](#4-反射与动态调用)  
+5. [内存池与对象复用](#5-内存池与对象复用)  
+6. [异步任务与主线程同步](#6-异步任务与主线程同步)  
+7. [异步资源加载（Addressables）](#7-异步资源加载addressables)  
+8. [自定义序列化](#8-自定义序列化)  
+9. [委托链与事件广播优化](#9-委托链与事件广播优化)  
+10. [Lambda 表达式与 LINQ 性能优化](#10-lambda-表达式与-linq-性能优化)  
+11. [结构体使用与装箱避免](#11-结构体使用与装箱避免)  
+12. [自定义属性(Attribute)和反射](#12-自定义属性attribute和反射)  
+13. [自定义编辑器扩展](#13-自定义编辑器扩展)  
+14. [脚本执行顺序控制](#14-脚本执行顺序控制)  
+15. [接口与设计模式应用](#15-接口与设计模式应用)  
+16. [事件系统与消息总线设计](#16-事件系统与消息总线设计)  
+17. [非托管代码调用(P/Invoke)](#17-非托管代码调用pinvoke)  
+18. [属性绑定与数据驱动](#18-属性绑定与数据驱动)  
+19. [表达式树基础应用](#19-表达式树基础应用)  
+20. [自定义序列化接口实现](#20-自定义序列化接口实现)  
 
-**用途**：解耦模块，比如 UI、角色、战斗之间的通信。
+---
 
-**示例**：
+## 1. 事件与委托高级用法
+
 ```csharp
-public delegate void OnHPChange(int newHP);
-public event OnHPChange onHPChange;
+public delegate void HealthChangedHandler(int currentHealth);
+public event HealthChangedHandler OnHealthChanged;
 
-void TakeDamage(int dmg) {
-    hp -= dmg;
-    onHPChange?.Invoke(hp);
+public void ChangeHealth(int newHealth)
+{
+    OnHealthChanged?.Invoke(newHealth);
 }
 ```
 
 ---
 
-## 2. 协程（Coroutine）
+## 2. 泛型与泛型约束
 
-**定义**：基于 `IEnumerator` 的延时/分帧执行机制，由 Unity 调度器支持。
-
-**用途**：实现动画过渡、延时操作、按步骤加载。
-
-**示例**：
 ```csharp
-IEnumerator FadeOut() {
-    float t = 1;
-    while (t > 0) {
-        t -= Time.deltaTime;
-        SetAlpha(t);
-        yield return null;
+public class Pool<T> where T : new()
+{
+    private Stack<T> items = new Stack<T>();
+    public T Get() => items.Count > 0 ? items.Pop() : new T();
+    public void Release(T item) => items.Push(item);
+}
+```
+
+---
+
+## 3. 协程高级技巧
+
+```csharp
+IEnumerator Timeout(IEnumerator routine, float timeout)
+{
+    float timer = 0f;
+    while (timer < timeout && routine.MoveNext())
+    {
+        timer += Time.deltaTime;
+        yield return routine.Current;
+    }
+    if (timer >= timeout) Debug.LogWarning("Coroutine timeout");
+}
+```
+
+---
+
+## 4. 反射与动态调用
+
+```csharp
+var method = typeof(Player).GetMethod("Jump");
+method?.Invoke(playerInstance, null);
+// 建议缓存 MethodInfo 提升性能
+```
+
+---
+
+## 5. 内存池与对象复用
+
+```csharp
+public class GameObjectPool
+{
+    private Stack<GameObject> pool = new Stack<GameObject>();
+
+    public GameObject Get()
+    {
+        return pool.Count > 0 ? pool.Pop() : InstantiateNew();
+    }
+
+    public void Release(GameObject obj)
+    {
+        pool.Push(obj);
+        obj.SetActive(false);
     }
 }
 ```
 
 ---
 
-## 3. 属性（Property）
+## 6. 异步任务与主线程同步
 
-**定义**：封装字段，控制访问逻辑，避免直接修改私有变量。
-
-**用途**：保护状态，如限制值范围、绑定 UI 更新。
-
-**示例**：
 ```csharp
-private int score;
-public int Score {
-    get => score;
-    set => score = Mathf.Max(0, value); // 分数不能为负
+using System.Threading.Tasks;
+
+async Task LoadDataAsync()
+{
+    var data = await Task.Run(() => HeavyLoad());
+    UnityMainThreadDispatcher.Enqueue(() => UpdateUI(data));
 }
 ```
 
 ---
 
-## 4. 泛型（Generics）
+## 7 异步资源加载（AssetBundle）
 
-**定义**：支持类型参数，提高复用性，增强类型安全。
-
-**用途**：泛型池、组件容器、工具函数、配置表系统。
-
-**示例**：
 ```csharp
-public class ObjectPool<T> where T : MonoBehaviour {
-    private List<T> pool = new();
+IEnumerator LoadAssetBundleAsync(string bundleUrl, string assetName)
+{
+    var bundleRequest = UnityEngine.Networking.UnityWebRequestAssetBundle.GetAssetBundle(bundleUrl);
+    yield return bundleRequest.SendWebRequest();
+
+    if (bundleRequest.result != UnityEngine.Networking.UnityWebRequest.Result.Success)
+    {
+        Debug.LogError($"Failed to load AssetBundle: {bundleRequest.error}");
+        yield break;
+    }
+
+    AssetBundle bundle = DownloadHandlerAssetBundle.GetContent(bundleRequest);
+    var assetLoadRequest = bundle.LoadAssetAsync<GameObject>(assetName);
+    yield return assetLoadRequest;
+
+    GameObject prefab = assetLoadRequest.asset as GameObject;
+    if (prefab != null)
+    {
+        Instantiate(prefab);
+    }
+    else
+    {
+        Debug.LogError($"Asset {assetName} not found in bundle.");
+    }
+
+    bundle.Unload(false);
+}
+``
+
+---
+
+## 8. 自定义序列化
+
+```csharp
+[Serializable]
+public class SaveData
+{
+    public int score;
+    public string playerName;
+}
+
+string json = JsonUtility.ToJson(saveData);
+var loadedData = JsonUtility.FromJson<SaveData>(json);
+```
+
+---
+
+## 9. 委托链与事件广播优化
+
+```csharp
+var handler = OnDamage;
+if (handler != null) handler.Invoke();
+```
+
+---
+
+## 10. Lambda 表达式与 LINQ 性能优化
+
+```csharp
+// 简洁但注意频繁调用产生GC
+var alive = enemies.Where(e => e.IsAlive).ToList();
+```
+
+---
+
+## 11. 结构体使用与装箱避免
+
+```csharp
+public struct Vector3
+{
+    public float x, y, z;
+}
+
+// 使用 in 修饰避免装箱
+void Process(in Vector3 vec) { }
+```
+
+---
+
+## 12. 自定义属性(Attribute)和反射
+
+```csharp
+[AttributeUsage(AttributeTargets.Class)]
+public class MyAttribute : Attribute
+{
+    public string Info { get; }
+    public MyAttribute(string info) { Info = info; }
+}
+
+[MyAttribute("Test Class")]
+public class Test {}
+```
+
+---
+
+## 13. 自定义编辑器扩展
+
+```csharp
+#if UNITY_EDITOR
+[CustomEditor(typeof(MyComponent))]
+public class MyComponentEditor : Editor
+{
+    public override void OnInspectorGUI()
+    {
+        DrawDefaultInspector();
+        if (GUILayout.Button("Reset"))
+            ((MyComponent)target).Reset();
+    }
+}
+#endif
+```
+
+---
+
+## 14. 脚本执行顺序控制
+
+```csharp
+[DefaultExecutionOrder(-100)]
+public class EarlyInit : MonoBehaviour
+{
+    void Awake() { Debug.Log("早期执行"); }
 }
 ```
 
 ---
 
-## 5. 扩展方法（Extension Method）
+## 15. 接口与设计模式应用
 
-**定义**：为已有类型增加新方法，无需修改原类或继承。
-
-**用途**：优化 API 使用，增强 Unity 内置类如 `Transform` 的功能。
-
-**示例**：
 ```csharp
-public static class TransformExt {
-    public static void ResetTransform(this Transform t) {
-        t.position = Vector3.zero;
-        t.rotation = Quaternion.identity;
-        t.localScale = Vector3.one;
+public interface IDamageable
+{
+    void TakeDamage(int amount);
+}
+
+public class Enemy : IDamageable
+{
+    public void TakeDamage(int amount) { /* 受伤逻辑 */ }
+}
+```
+
+---
+
+## 16. 事件系统与消息总线设计
+
+```csharp
+public class MessageBus
+{
+    private Dictionary<Type, Action<object>> listeners = new();
+
+    public void Subscribe<T>(Action<T> callback)
+    {
+        var type = typeof(T);
+        if (!listeners.ContainsKey(type)) listeners[type] = obj => { };
+        listeners[type] += obj => callback((T)obj);
+    }
+
+    public void Publish<T>(T message)
+    {
+        var type = typeof(T);
+        listeners.TryGetValue(type, out var action);
+        action?.Invoke(message);
     }
 }
 ```
 
 ---
 
-## 6. LINQ（Language Integrated Query）
+## 17. 非托管代码调用(P/Invoke)
 
-**定义**：集合处理语法糖，支持链式过滤、排序、映射。
-
-**用途**：处理大量数据，如敌人、物品列表、事件日志。
-
-**示例**：
 ```csharp
-var aliveEnemies = enemies.Where(e => e.hp > 0).ToList();
-```
+[DllImport("kernel32.dll")]
+static extern void Beep(uint freq, uint duration);
 
----
-
-## 7. 异步方法（Async / Await）
-
-**定义**：基于 Task 的异步机制，实现非阻塞逻辑。
-
-**用途**：加载资源、网络请求、数据库操作，不阻塞主线程。
-
-**示例**：
-```csharp
-async void LoadSceneAsync() {
-    await SceneManager.LoadSceneAsync("Level1");
+void PlayBeep()
+{
+    Beep(750, 300);
 }
 ```
 
 ---
 
-## 8. 反射（Reflection）
+## 18. 属性绑定与数据驱动
 
-**定义**：运行时读取类型信息，支持动态调用方法、获取属性。
-
-**用途**：插件系统、调试工具、热更系统、脚本注册。
-
-**示例**：
 ```csharp
-var methods = typeof(Player).GetMethods();
-foreach (var m in methods) Debug.Log(m.Name);
+public class PlayerData : INotifyPropertyChanged
+{
+    private int health;
+    public int Health
+    {
+        get => health;
+        set
+        {
+            if (health != value)
+            {
+                health = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Health)));
+            }
+        }
+    }
+    public event PropertyChangedEventHandler PropertyChanged;
+}
 ```
 
 ---
 
+## 19. 表达式树基础应用
+
+```csharp
+Expression<Func<int, bool>> expr = x => x > 10;
+var func = expr.Compile();
+bool result = func(15);
+```
+
+---
+
+## 20. 自定义序列化接口实现
+
+```csharp
+public interface ISerializable
+{
+    string Serialize();
+    void Deserialize(string data);
+}
+
+public class PlayerData : ISerializable
+{
+    public int Score;
+    public string Name;
+
+    public string Serialize() => JsonUtility.ToJson(this);
+    public void Deserialize(string data)
+    {
+        JsonUtility.FromJsonOverwrite(data, this);
+    }
+}
+```
