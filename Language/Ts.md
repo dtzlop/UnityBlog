@@ -1,8 +1,33 @@
-# TypeScript 游戏开发中常用的20个语法总结
+# TypeScript 游戏开发常用语法总结（含点击跳转目录）
 
 ---
 
-### 1. 类型注解（Type Annotation）
+## 目录
+
+1. [类型注解（Type Annotation）](#1-类型注解类型-annotation)  
+2. [接口（Interface）](#2-接口interface)  
+3. [联合类型（Union Types）](#3-联合类型union-types)  
+4. [枚举（Enum）](#4-枚举enum)  
+5. [泛型（Generics）](#5-泛型generics)  
+6. [类型别名（Type Aliases）](#6-类型别名type-aliases)  
+7. [可选属性（Optional Properties）](#7-可选属性optional-properties)  
+8. [交叉类型（Intersection Types）](#8-交叉类型intersection-types)  
+9. [类型断言（Type Assertion）](#9-类型断言type-assertion)  
+10. [函数重载（Function Overloads）](#10-函数重载function-overloads)  
+11. [元组类型（Tuple Types）](#11-元组类型tuple-types)  
+12. [类型守卫（Type Guards）](#12-类型守卫type-guards)  
+13. [索引签名（Index Signatures）](#13-索引签名index-signatures)  
+14. [抽象类（Abstract Classes）](#14-抽象类abstract-classes)  
+15. [Promise 和异步（Promise & Async/Await）](#15-promise-和异步promise--asyncawait)  
+16. [只读属性（Readonly）](#16-只读属性readonly)  
+17. [装饰器（Decorators）](#17-装饰器decorators)  
+18. [非空断言操作符（Non-null Assertion Operator）](#18-非空断言操作符non-null-assertion-operator)  
+19. [映射类型（Mapped Types）](#19-映射类型mapped-types)  
+20. [条件类型（Conditional Types）](#20-条件类型conditional-types)  
+
+---
+
+## 1. 类型注解（Type Annotation）
 
 ```typescript
 let health: number = 100;
@@ -13,7 +38,7 @@ function damage(amount: number): void {
 
 ---
 
-### 2. 接口（Interface）
+## 2. 接口（Interface）
 
 ```typescript
 interface Vector2 {
@@ -28,7 +53,7 @@ function move(position: Vector2, delta: Vector2): Vector2 {
 
 ---
 
-### 3. 联合类型（Union Types）
+## 3. 联合类型（Union Types）
 
 ```typescript
 type Input = "up" | "down" | "left" | "right";
@@ -40,7 +65,7 @@ function handleInput(key: Input) {
 
 ---
 
-### 4. 枚举（Enum）
+## 4. 枚举（Enum）
 
 ```typescript
 enum GameState {
@@ -55,7 +80,7 @@ let state: GameState = GameState.Loading;
 
 ---
 
-### 5. 泛型（Generics）
+## 5. 泛型（Generics）
 
 ```typescript
 class Pool<T> {
@@ -75,7 +100,7 @@ const bulletPool = new Pool<Bullet>();
 
 ---
 
-### 6. 类型别名（Type Aliases）
+## 6. 类型别名（Type Aliases）
 
 ```typescript
 type Position = { x: number; y: number };
@@ -87,7 +112,7 @@ function spawnEnemy(pos: Position) {
 
 ---
 
-### 7. 可选属性（Optional Properties）
+## 7. 可选属性（Optional Properties）
 
 ```typescript
 interface PlayerConfig {
@@ -98,7 +123,7 @@ interface PlayerConfig {
 
 ---
 
-### 8. 交叉类型（Intersection Types）
+## 8. 交叉类型（Intersection Types）
 
 ```typescript
 interface Renderable {
@@ -114,7 +139,7 @@ type Entity = Renderable & Updatable;
 
 ---
 
-### 9. 类型断言（Type Assertion）
+## 9. 类型断言（Type Assertion）
 
 ```typescript
 let element = document.getElementById("gameCanvas") as HTMLCanvasElement;
@@ -122,7 +147,7 @@ let element = document.getElementById("gameCanvas") as HTMLCanvasElement;
 
 ---
 
-### 10. 函数重载（Function Overloads）
+## 10. 函数重载（Function Overloads）
 
 ```typescript
 function createEntity(name: string): Entity;
@@ -136,7 +161,7 @@ function createEntity(name: string, id?: number): Entity {
 
 ---
 
-### 11. 元组类型（Tuple Types）
+## 11. 元组类型（Tuple Types）
 
 ```typescript
 type ColorRGBA = [number, number, number, number];
@@ -146,7 +171,7 @@ const red: ColorRGBA = [255, 0, 0, 1];
 
 ---
 
-### 12. 类型守卫（Type Guards）
+## 12. 类型守卫（Type Guards）
 
 ```typescript
 function isPlayer(entity: Entity): entity is Player {
@@ -156,7 +181,7 @@ function isPlayer(entity: Entity): entity is Player {
 
 ---
 
-### 13. 索引签名（Index Signatures）
+## 13. 索引签名（Index Signatures）
 
 ```typescript
 interface InputState {
@@ -171,7 +196,7 @@ const keysPressed: InputState = {
 
 ---
 
-### 14. 抽象类（Abstract Classes）
+## 14. 抽象类（Abstract Classes）
 
 ```typescript
 abstract class GameObject {
@@ -182,7 +207,7 @@ abstract class GameObject {
 
 ---
 
-### 15. Promise 和异步（Promise & Async/Await）
+## 15. Promise 和异步（Promise & Async/Await）
 
 ```typescript
 async function loadAsset(url: string): Promise<Image> {
@@ -197,7 +222,7 @@ async function loadAsset(url: string): Promise<Image> {
 
 ---
 
-### 16. 只读属性（Readonly）
+## 16. 只读属性（Readonly）
 
 ```typescript
 interface Config {
@@ -207,7 +232,7 @@ interface Config {
 
 ---
 
-### 17. 装饰器（Decorators）
+## 17. 装饰器（Decorators）
 
 ```typescript
 function logMethod(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
@@ -228,7 +253,7 @@ class Player {
 
 ---
 
-### 18. 非空断言操作符（Non-null Assertion Operator）
+## 18. 非空断言操作符（Non-null Assertion Operator）
 
 ```typescript
 const gameCanvas = document.getElementById("gameCanvas")! as HTMLCanvasElement;
@@ -236,7 +261,7 @@ const gameCanvas = document.getElementById("gameCanvas")! as HTMLCanvasElement;
 
 ---
 
-### 19. 映射类型（Mapped Types）
+## 19. 映射类型（Mapped Types）
 
 ```typescript
 type Partial<T> = {
@@ -253,7 +278,7 @@ const partialEnemy: Partial<Enemy> = { health: 50 };
 
 ---
 
-### 20. 条件类型（Conditional Types）
+## 20. 条件类型（Conditional Types）
 
 ```typescript
 type IsFunction<T> = T extends (...args: any[]) => any ? true : false;
@@ -263,3 +288,5 @@ type Check2 = IsFunction<number>;   // false
 ```
 
 ---
+
+复制后去掉标题前的反斜杠``即可恢复正常 Markdown，并且目录链接能跳转。
