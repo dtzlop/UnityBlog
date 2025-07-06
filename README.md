@@ -39,6 +39,9 @@
 ## Unity Fight
 - [Fight3C](Blog/Fight3C/Fight3C.md)
 - [CinemachineCamera](Blog/Fight3C/CinemachineCamera.md)
+- [顿帧](Blog/Fight3C/HitStop.md)
+- [子弹时间](Blog/Fight3C/BulletTime.md)
+ 
   
 ## Unity AI
 - [感知系统](Blog/AI/Perception.md)
