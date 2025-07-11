@@ -2,24 +2,24 @@
 
 ## 1. 顿帧控制核心原则
 
-/Time.timeScale/ 不能用来顿帧，会影响协程、UI、物理系统，导致界面动画和冷却异常。  
-顿帧必须控制单个单位的 /Animator.speed/、/粒子系统 simulationSpeed/、以及移动逻辑暂停。  
-所有时间相关逻辑统一用 /Time.unscaledDeltaTime/，保证 UI 和计时不受影响。
+Time.timeScale 不能用来顿帧，会影响协程、UI、物理系统，导致界面动画和冷却异常。  
+顿帧必须控制单个单位的 Animator.speed、粒子系统 simulationSpeed、以及移动逻辑暂停。  
+所有时间相关逻辑统一用 Time.unscaledDeltaTime，保证 UI 和计时不受影响。
 
 ## 2. 顿帧时长及分类
 
 不同类型攻击的顿帧时长区别明显，体现节奏感：  
-- 普通攻击：/0.05~0.1s/  
-- 强力连击段：/0.1~0.15s/  
-- Boss 技能、大招：/0.15~0.25s/  
-- 怒气技、终结技：/0.25~0.35s/
+- 普通攻击：0.05~0.1s  
+- 强力连击段：0.1~0.15s  
+- Boss 技能、大招：0.15~0.25s  
+- 怒气技、终结技：0.25~0.35s
 
 ## 3. 多目标并发与管理
 
-顿帧控制通过 /HitStopManager/ 统一管理，记录当前最大顿帧剩余时间。  
+顿帧控制通过 HitStopManager 统一管理，记录当前最大顿帧剩余时间。  
 多次顿帧请求叠加，取最大时长延长，不重复触发暂停逻辑。  
-受控对象实现统一接口 /IHitStoppable/，支持暂停和恢复回调。  
-初始化时缓存粒子系统引用，避免频繁调用 /GetComponentsInChildren()/。
+受控对象实现统一接口 IHitStoppable，支持暂停和恢复回调。  
+初始化时缓存粒子系统引用，避免频繁调用 GetComponentsInChildren()。
 
 ## 4. 状态恢复和扩展
 
