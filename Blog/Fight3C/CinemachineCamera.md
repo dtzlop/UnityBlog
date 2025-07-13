@@ -2,7 +2,7 @@
 
 ---
 ![Cinemachine](https://github.com/user-attachments/assets/47d64b30-b5f0-4d8a-9e28-68d6f0e23ae4)
-## 🎯 Targeted Cameras（目标跟随类）
+##  Targeted Cameras（目标跟随类）
 
 用于摄像机自动追踪或对准目标，适用于大多数游戏类型。
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 🎬 Cinemachine Camera
+##  Cinemachine Camera
 
 > 创建一个最基础的虚拟相机，可手动配置 Lens、Follow、LookAt 等参数。
 - **最灵活、最通用**；
@@ -24,7 +24,7 @@
 
 ---
 
-## 🧠 ClearShot Camera
+##  ClearShot Camera
 
 > 自动在多个虚拟相机中切换，选择视野最清晰（无遮挡）的一台。
 - 可设置多个候选相机；
@@ -33,7 +33,7 @@
 
 ---
 
-## 🎢 Dolly Camera with Spline
+##  Dolly Camera with Spline
 
 > 沿着一条曲线轨道（Dolly Track）移动的相机，可精确控制位置和速度。
 - 拍摄式、演出式镜头；
@@ -41,7 +41,7 @@
 
 ---
 
-## 🚋 Dolly Cart with Spline
+##  Dolly Cart with Spline
 
 > 基于轨道的可移动“载具”，可挂载物体或摄像机。
 - 常用于 **沿路径移动载体**；
@@ -49,7 +49,7 @@
 
 ---
 
-## 🎚️ Mixing Camera
+##  Mixing Camera
 
 > 多个虚拟相机权重混合输出的最终相机。
 - 可插值两个相机之间的状态；
@@ -58,7 +58,7 @@
 
 ---
 
-## 🎞️ Sequencer Camera
+##  Sequencer Camera
 
 > 为 Timeline 专用的相机，方便动画演出控制。
 - 配合 Unity Timeline 使用；
@@ -66,7 +66,7 @@
 
 ---
 
-## 🎭 State-Driven Camera
+##  State-Driven Camera
 
 > 根据 Animator 的状态机自动切换相机视角。
 - 如：角色跑步状态 = 跑步相机；
