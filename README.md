@@ -41,6 +41,7 @@
 - [CinemachineCamera](Blog/Fight3C/CinemachineCamera.md)
 - [顿帧](Blog/Fight3C/HitStop.md)
 - [子弹时间](Blog/Fight3C/BulletTime.md)
+- [Buff](Blog/Fight3C/Buff.md)
  
   
 ## Unity AI
