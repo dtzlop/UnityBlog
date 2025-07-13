@@ -111,6 +111,6 @@ Host: www.example.com
 
 - **网页系统** → 使用 **HTTP（基于 TCP）**
 - **实时语音/视频** → 使用 **UDP** 或 **UDP+FEC**
-- **Moba游戏同步（可靠 + 实时）** → 使用 **KCP over UDP**
+- **Moba游戏同步（可靠 + 高速实时）** → 使用 **KCP over UDP**
 - **Mmo游戏同步（可靠 + 实时）** → 使用 **Tcp**
 - **文件下载 / 聊天** → 使用 **TCP**
