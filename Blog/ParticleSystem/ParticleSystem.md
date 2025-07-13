@@ -1,10 +1,10 @@
-# ✨ Unity 粒子系统（Particle System）讲解
+#  Unity 粒子系统（Particle System）
 
 ---
 
-## ⚙️ 一、核心模块介绍
+##  一、核心模块介绍
 
-### 🔸 1. **Main（主模块）**
+###  1. **Main（主模块）**
 
 控制粒子整体行为的基础参数：
 
@@ -21,7 +21,7 @@
 
 ---
 
-### 🔸 2. **Emission（发射模块）**
+###  2. **Emission（发射模块）**
 
 控制粒子的生成速率：
 
@@ -36,7 +36,7 @@ emission.rateOverTime = 20;
 
 ---
 
-### 🔸 3. **Shape（形状模块）**
+###  3. **Shape（形状模块）**
 
 决定粒子的发射形状：
 
@@ -49,7 +49,7 @@ emission.rateOverTime = 20;
 
 ---
 
-### 🔸 4. **Velocity over Lifetime（生命周期速度）**
+###  4. **Velocity over Lifetime（生命周期速度）**
 
 在粒子生命周期内逐渐改变速度（加速度或风力模拟）：
 
@@ -59,7 +59,7 @@ X轴渐变为正数 → 向右推
 
 ---
 
-### 🔸 5. **Color over Lifetime（生命周期颜色）**
+###  5. **Color over Lifetime（生命周期颜色）**
 
 控制粒子在生命周期中颜色的渐变，如从白 ➝ 红 ➝ 黑。
 
@@ -68,7 +68,7 @@ X轴渐变为正数 → 向右推
 
 ---
 
-### 🔸 6. **Size over Lifetime**
+###  6. **Size over Lifetime**
 
 用于控制粒子随着时间变大或缩小，例如爆炸烟雾扩散：
 
@@ -78,14 +78,14 @@ Size 曲线从 0.1 ➝ 1.2 ➝ 0
 
 ---
 
-### 🔸 7. **Rotation over Lifetime / Force over Lifetime**
+###  7. **Rotation over Lifetime / Force over Lifetime**
 
 - 旋转可制作旋涡状特效
 - 力模块可模拟风、吸引力
 
 ---
 
-### 🔸 8. **Texture Sheet Animation（帧动画模块）**
+###  8. **Texture Sheet Animation（帧动画模块）**
 
 用于实现**粒子的序列帧动画**：
 
@@ -97,7 +97,7 @@ Size 曲线从 0.1 ➝ 1.2 ➝ 0
 
 ---
 
-### 🔸 9. **Renderer（渲染模块）**
+###  9. **Renderer（渲染模块）**
 
 控制粒子外观的材质、排序：
 
@@ -109,9 +109,9 @@ Size 曲线从 0.1 ➝ 1.2 ➝ 0
 
 ---
 
-## 🧪 二、进阶功能
+##  二、进阶功能
 
-### 🔹 子粒子系统（Sub Emitters）
+###  子粒子系统（Sub Emitters）
 
 一个粒子死亡时，触发另一个粒子发射，如：
 
@@ -127,7 +127,7 @@ Size 曲线从 0.1 ➝ 1.2 ➝ 0
 
 ---
 
-### 🔹 粒子碰撞（Collision Module）
+###  粒子碰撞（Collision Module）
 
 粒子与场景碰撞并反弹或死亡：
 
@@ -139,7 +139,7 @@ Size 曲线从 0.1 ➝ 1.2 ➝ 0
 
 ---
 
-### 🔹 粒子触发（Trigger Module）
+###  粒子触发（Trigger Module）
 
 粒子进入 Trigger 区域时调用回调：
 
@@ -153,7 +153,7 @@ void OnParticleTrigger() {
 
 
 
-## 🧰 三、性能优化
+##  三、性能优化
 
 | 建议                              | 原因                        |
 |-----------------------------------|-----------------------------|

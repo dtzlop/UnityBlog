@@ -1,10 +1,10 @@
-# 🧭 Unity 中的九宫格、四叉树与蜂巢结构详解
+#  Unity 中的九宫格、四叉树与蜂巢结构详解
 
 ---
 
-## 📦 一、九宫格（Nine-Grid）
+##  一、九宫格（Nine-Grid）
 
-### 📌 特点
+###  特点
 
 - **结构**：将地图划分为 3x3 的网格，每个格子存放对象。
 - **静态划分**：格子大小固定，规则地图适用。
@@ -14,7 +14,7 @@
 
 ---
 
-### 🛠 Unity 客户端实现
+###  Unity 客户端实现
 
 ```csharp
 public class NineGrid : MonoBehaviour {
@@ -51,7 +51,7 @@ public class NineGrid : MonoBehaviour {
 
 ---
 
-### 🌐 MMO 服务器端应用
+###  MMO 服务器端应用
 
 ```csharp
 public class AOIManager {
@@ -103,9 +103,9 @@ public class AOIManager {
 
 ---
 
-## 🌳 二、四叉树（Quadtree）
+##  二、四叉树（Quadtree）
 
-### 📌 特点
+###  特点
 
 - **结构**：每个节点最多分成四个子区域，递归划分。
 - **自适应性强**：密集区域更精细。
@@ -115,7 +115,7 @@ public class AOIManager {
 
 ---
 
-### 🛠 Unity 中实现简例
+###  Unity 中实现简例
 
 ```csharp
 public class Quadtree {
@@ -185,9 +185,9 @@ public class Quadtree {
 
 ---
 
-## 🐝 三、蜂巢结构（Hexagonal Grid）
+##  三、蜂巢结构（Hexagonal Grid）
 
-### 📌 特点
+###  特点
 
 - 六边形网格结构，移动更自然（无斜向偏移）
 - 均匀的距离特性适合策略游戏
@@ -196,7 +196,7 @@ public class Quadtree {
 
 ---
 
-### 🛠 Unity 中实现（六边形坐标转换）
+###  Unity 中实现（六边形坐标转换）
 
 ```csharp
 public class HexGrid : MonoBehaviour {
@@ -250,9 +250,9 @@ public class HexGrid : MonoBehaviour {
 
 ---
 
-## 📊 四、三者对比表
+##  四、三者对比表
 
-| 特性             | 🟩 九宫格         | 🟦 四叉树          | 🟨 蜂巢结构（六边形网格）         |
+| 特性             |  九宫格         |  四叉树          |  蜂巢结构（六边形网格）         |
 |------------------|------------------|---------------------|----------------------------|
 | 划分结构         | 固定网格 3x3     | 动态递归区域划分     | 六边形蜂巢状结构           |
 | 实现复杂度       | ⭐ 低             | ⭐⭐ 中高             | ⭐⭐ 中高                   |
@@ -265,7 +265,7 @@ public class HexGrid : MonoBehaviour {
 
 ---
 
-## 📌 总结
+##  总结
 
 - ✅ **九宫格**：适用于**中等规模**、**规则地图**、**高并发 AOI 同步**；
 - ✅ **四叉树**：适合**大地图管理**、**密集+稀疏混合场景**；
