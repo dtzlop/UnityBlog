@@ -39,8 +39,8 @@
 ## Unity Fight
 - [Fight3C](Blog/Fight3C/Fight3C.md)
 - [CinemachineCamera](Blog/Fight3C/CinemachineCamera.md)
-- [顿帧](Blog/Fight3C/HitStop.md)
-- [子弹时间](Blog/Fight3C/BulletTime.md)
+- [HitStop](Blog/Fight3C/HitStop.md)
+- [BulletTime](Blog/Fight3C/BulletTime.md)
 - [Buff](Blog/Fight3C/Buff.md)
  
   
