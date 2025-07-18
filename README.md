@@ -8,7 +8,7 @@
 
 - [C# 实用技巧](Blog/Language/CSharp.md)
 - [XLua 热更与嵌入](Blog/Language/XLua.md)
-- [TypeScript 语法总结](Blog/Language/TypeScript.md)
+- [TypeScript 语法总结](Blog/Language/Ts.md)
 
 ## Unity 引擎核心组件（Unity Engine Components）
 
