@@ -74,7 +74,7 @@
 
 ## 多人网络与同步（Multiplayer Networking）
 
-- [多人状态同步策略（Sync Strategies）](Blog/MultiPlayerNetworking/NetworkSyncStrategy.md)
+- [多人状态同步策略（Sync Strategies）](Blog/MultiPlayerNetworking/NetworkSyncstrategy.md)
 - [网络传输协议与实现（Transport Layer）](Blog/MultiPlayerNetworking/NetworkTransport.md)
 
 
