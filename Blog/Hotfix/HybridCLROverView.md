@@ -11,7 +11,7 @@ Unity 使用 IL2CPP 会把 C# 转成 C++
 
 ---
 ## 二、HybridCLR 的解决方案
-两个关键机制：解释器 + 元数据补充
+### 两个关键机制：解释器 + 元数据补充
 
 ✅ A. 解释器（Interpreter）
 将你生成的热更 DLL 用 Mono.Cecil 加载，解释执行中间语言（IL）指令
@@ -27,7 +27,7 @@ Unity 启动时加载这些数据，恢复 IL2CPP 裁剪的元数据
  
 ---
 
-## 三、解释器机制简述
+### 解释器机制简述
 
 - 加载热更 DLL（Assembly.Load）时，调用 HybridCLR 的 IL 解释器  
 - 逐条解释执行 IL 指令，不依赖原生 C++ 编译  
@@ -35,7 +35,7 @@ Unity 启动时加载这些数据，恢复 IL2CPP 裁剪的元数据
 
 ---
 
-## 四、元数据补充机制
+## 三、元数据补充机制
 
 - 热更 DLL 涉及的泛型、接口、委托等类型，在主包 IL2CPP 构建时被裁剪  
 - HybridCLR 构建流程会生成 `MetadataForAOT.bytes`  
@@ -51,7 +51,7 @@ Unity 启动时加载这些数据，恢复 IL2CPP 裁剪的元数据
 
 ---
 
-## 五、执行流程总结
+## 四、执行流程总结
 
 ```plaintext
 热更 DLL（IL）加载  
@@ -67,26 +67,9 @@ HybridCLR 解释器执行方法体
 
 ---
 
-## 六、元数据缺失常见报错
+ 
 
-| 场景       | 报错信息                     | 解决方式                  |
-|------------|------------------------------|---------------------------|
-| 泛型类     | MissingMethodException       | 写入 GenericReference.cs  |
-| 接口调用   | null / 崩溃                  | 主包写伪类引用接口类型     |
-| 委托反射   | typeof(Func<int>) 为 null | link.xml 标记保留类型     |
-
----
-
-## 七、构建步骤概览
-
-- Generate：生成裁剪配置与分析信息  
-- CompileDll：编译热更 DLL（保留 IL）  
-- Build：生成 MetadataForAOT.bytes  
-- CopyDll：拷贝 DLL 至 StreamingAssets  
-
----
-
-## 八、总结
+## 五、总结
 
 > HybridCLR 本质是解释器 + 补元数据。解释器解决运行问题，元数据解决类型裁剪问题，两者缺一不可。
 ## 三、IL2CPP 与 HybridCLR 功能对比
@@ -102,7 +85,7 @@ HybridCLR 解释器执行方法体
 
 ---
 
-## 九、XLua、ILRuntime 与 HybridCLR 对比
+## 六、XLua、ILRuntime 与 HybridCLR 对比
 
 | 方案        | 优点                         | 缺点                            |
 |-------------|------------------------------|---------------------------------|
