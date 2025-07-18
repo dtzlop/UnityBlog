@@ -59,10 +59,3 @@ Vector3 bezier = Vector3.Lerp(pos1, pos2, t);
 | Mathf.DeltaAngle      | 角度差平滑过渡    |
 
 ---
-
-## 五、实战举例
-
-- 血条动画：`Lerp(fillAmount, target, Time.deltaTime * speed)`
-- 角色转向敌人：`Quaternion.RotateTowards`
-- 弹道轨迹飞行：贝塞尔或自定义抛物线
-- 技能预警 UI 动效：`SmoothDamp` 控制缩放/透明度
