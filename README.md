@@ -80,12 +80,13 @@
 
 ## 图形与渲染系统（Graphics & Shaders）
 
-- [渲染管线概述（Rendering Pipeline）](Blog/Graphics/Pipeline.md)
+- [渲染管线概述（Rendering Pipeline）](Blog/Graphics/PipeLine.md)
 - [顶点着色器（Vertex Shader）](Blog/Graphics/VertexShader.md)
 - [光栅化过程（Rasterization）](Blog/Graphics/Rasterization.md)
 - [片元着色器（Fragment Shader）](Blog/Graphics/FragmentShader.md)
 - [合并输出阶段（Output Merger）](Blog/Graphics/OutputMerger.md)
 - [常见效果原理与实现（Bloom、Outline 等）](Blog/Graphics/ShaderEffect.md)
+
 
 ## DOTS 技术栈（Unity DOTS）
 
