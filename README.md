@@ -8,7 +8,7 @@
 
 - [C# 实用技巧](Blog/Language/CSharp.md)
 - [XLua 热更与嵌入](Blog/Language/XLua.md)
-- [TypeScript 用于前端编辑器工具](Blog/Language/TypeScript.md)
+- [TypeScript 语法总结](Blog/Language/TypeScript.md)
 
 ## Unity 引擎核心组件（Unity Engine Components）
 
@@ -23,7 +23,7 @@
 ## UI 系统与工具（Unity UI Systems）
 
 - [UGUI 开发与优化](Blog/UI/UGUI.md)
-- [FGUI 使用经验](Blog/UI/FGUI.md)
+- [FGUI 优势总结](Blog/UI/FGUI.md)
 - [UI Toolkit（UITK）](Blog/UI/Toolkit.md)
 - [UI 显示粒子特效（Particles in UI）](Blog/ParticleSystem/UIParticle.md)
 
@@ -39,7 +39,7 @@
 ## 热更架构与资源管理（Hotfix & Asset System）
 
 - [AssetBundle 打包与加载](Blog/Assets/AssetBundle.md)
-- [HybridCLR 热更新原理与实战](Blog/Hotfix/HybridCLR.md)
+- [HybridCLR 热更新原理](Blog/Hotfix/HybridCLR.md)
 - [YooAssets 加载框架](Blog/Hotfix/YooAssets.md)
 
 
