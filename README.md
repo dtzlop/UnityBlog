@@ -17,7 +17,7 @@
 - [光照系统（Lighting）](Blog/UnityComponent/Light.md)
 - [网格渲染与建模（Mesh）](Blog/UnityComponent/Mesh.md)
 - [碰撞体与刚体（Collider & Rigidbody）](Blog/UnityComponent/Collider.md)
-- [物理刚体控制（Rigidbody）](Blog/UnityComponent/Rigidbody.md)
+- [物理刚体控制（Rigidbody）](Blog/UnityComponent/RigidyBody.md)
 - [导航系统（NavMesh Navigation）](Blog/UnityComponent/Navigation.md)
 
 ## UI 系统与工具（Unity UI Systems）
