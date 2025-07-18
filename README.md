@@ -40,8 +40,8 @@
 
 - [AssetBundle 打包与加载](Blog/Assets/AssetBundle.md)
 - [YooAssets 对比AssetBundle](Blog/Hotfix/YooAssets.md)
-- [HybridCLR 热更新概述](Blog/Hotfix/HybridCLROverView.md)
-- [HybridCLR 热更新原理与实战](Blog/Hotfix/HybridCLR.md)
+- [HybridCLR 热更原理](Blog/Hotfix/HybridCLROverView.md)
+- [HybridCLR 热更框架](Blog/Hotfix/HybridCLR.md)
 
 
 
