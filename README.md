@@ -41,7 +41,7 @@
 - [AssetBundle 打包与加载](Blog/Assets/AssetBundle.md)
 - [HybridCLR 热更新原理与实战](Blog/Hotfix/HybridCLR.md)
 - [YooAssets 加载框架](Blog/Hotfix/YooAssets.md)
-- [热更架构设计实践（推荐新增）](Blog/Hotfix/HotfixFramework.md)
+
 
 ## 战斗系统（Combat System）
 
@@ -50,7 +50,7 @@
 - [打击感设计（HitStop）](Blog/Fight3C/HitStop.md)
 - [子弹时间实现（Bullet Time）](Blog/Fight3C/BulletTime.md)
 - [Buff 系统与状态管理](Blog/Fight3C/Buff.md)
-- [技能系统逻辑（推荐新增）](Blog/Fight3C/SkillSystem.md)
+
 
 ## AI 与行为系统（AI & Behavior System）
 
@@ -59,7 +59,7 @@
 - [行为决策系统（Decision Making）](Blog/AI/DecisionMaking.md)
 - [技能使用策略（Skill AI）](Blog/AI/Skill.md)
 - [寻路与动态导航（Pathfinding）](Blog/AI/Navigation.md)
-- [行为树与状态机混合架构（推荐新增）](Blog/AI/BehaviorTreeFSM.md)
+
 
 ## 算法实现（Algorithms）
 
@@ -68,14 +68,13 @@
 ## 性能优化（Performance Optimization）
 
 - [性能优化实战：内存、渲染、逻辑](Blog/PerformanceOptimization/PerformanceOptimization.md)
-- [GC 优化与 IL2CPP 热更场景分析（推荐新增）](Blog/PerformanceOptimization/GCMemory.md)
+- [GC 优化与 IL2CPP 热更场景分析](Blog/PerformanceOptimization/GCMemory.md)
 
 ## 多人网络与同步（Multiplayer Networking）
 
 - [多人状态同步策略（Sync Strategies）](Blog/MultiPlayerNetworking/NetworkSyncStrategy.md)
 - [网络传输协议与实现（Transport Layer）](Blog/MultiPlayerNetworking/NetworkTransport.md)
-- [Mirror 实战总结（推荐新增）](Blog/MultiPlayerNetworking/MirrorPractice.md)
-- [状态同步 vs 输入同步架构对比（推荐新增）](Blog/MultiPlayerNetworking/SyncInputCompare.md)
+
 
 ## 图形与渲染系统（Graphics & Shaders）
 
