@@ -39,8 +39,9 @@
 ## 热更架构与资源管理（Hotfix & Asset System）
 
 - [AssetBundle 打包与加载](Blog/Assets/AssetBundle.md)
-- [HybridCLR 热更新原理](Blog/Hotfix/HybridCLR.md)
-- [YooAssets 加载框架](Blog/Hotfix/YooAssets.md)
+- [YooAssets 对比AssetBundle](Blog/Hotfix/YooAssets.md)
+- [HybridCLR 热更新原理与实战](Blog/Hotfix/HybridCLR.md)
+
 
 
 ## 战斗系统（Combat System）
