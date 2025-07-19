@@ -95,22 +95,6 @@ Jobs -> Burst -> Enable Compilation ✔️
                    +--> Enable Burst Compilation (全局开关)
 ```
 
----
-
-## 🧩 高级技巧
-
-### 📌 `BurstCompile` 参数
-
-```csharp
-[BurstCompile(FloatPrecision.Low, FloatMode.Fast, CompileSynchronously = true)]
-```
-
-| 参数              | 含义                        |
-|-------------------|-----------------------------|
-| `FloatPrecision`  | 精度设置（Low/Medium/High） |
-| `FloatMode`       | 性能模式（Fast/Default）    |
-| `CompileSynchronously` | 编译是否同步             |
-
 
 ---
 
@@ -121,16 +105,5 @@ Jobs -> Burst -> Enable Compilation ✔️
 - 异常处理（try-catch）
 - UnityEngine 类型（如 GameObject、Transform）
 - 动态分配对象（如 new List<>）
-
----
-
-## 📌 与 Job System 的协同优势
-
-| 特性              | Job Only      | Job + Burst     |
-|-------------------|----------------|------------------|
-| 数学运算性能       | 一般           | 极佳（SIMD）     |
-| GC 压力            | 有             | 无               |
-| 运算速度           | 好             | 最佳             |
-| 平台一致性         | 有偏差         | 高度一致         |
 
 ---
