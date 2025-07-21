@@ -30,6 +30,7 @@
 ## 动画系统（Animation System）
 
 - [动画控制器（Animator Controller）](Blog/Animation/AnimatorController.md)
+- [动画控制器（PlayableAPI）](Blog/Animation/PlayableAPI.md)
 - [GPU 动画实现（GPU Skinning）](Blog/Animation/GpuAnimation.md)
 
 ## 粒子与特效系统（Particles & Effects）
