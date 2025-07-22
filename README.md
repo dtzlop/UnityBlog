@@ -33,9 +33,10 @@
 - [动画控制器（PlayableAPI）](Blog/Animation/PlayableAPI.md)
 - [GPU 动画实现（GPU Skinning）](Blog/Animation/GpuAnimation.md)
 
-## 粒子与特效系统（Particles & Effects）
+## 美术相关
 
 - [粒子系统制作（Particle System）](Blog/ParticleSystem/ParticleSystem.md)
+- [换装共享骨骼（Shared Skeleton）](Blog/Art/SharedSkeleton.md)
 
 ## 热更架构与资源管理（Hotfix & Asset System）
 
