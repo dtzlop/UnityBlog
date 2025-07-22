@@ -34,9 +34,10 @@
 - [GPU 动画实现（GPU Skinning）](Blog/Animation/GpuAnimation.md)
 
 ## 美术相关
-
-- [粒子系统制作（Particle System）](Blog/ParticleSystem/ParticleSystem.md)
+- [模型与材质（Model）](Blog/Art/Model.md)
 - [换装共享骨骼（Shared Skeleton）](Blog/Art/SharedSkeleton.md)
+- [粒子系统制作（Particle System）](Blog/ParticleSystem/ParticleSystem.md)
+
 
 ## 热更架构与资源管理（Hotfix & Asset System）
 
