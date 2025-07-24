@@ -35,11 +35,11 @@ sfx_common.ab
 
 生命周期划分：
 ```plaintext
-startup/
+startup
 ├── login_ui.ab
 ├── logo.ab
 
-battle/
+battle
 ├── fx.ab
 ├── monster_group_1.ab
 ```
@@ -82,7 +82,7 @@ ui_dynamic.ab       ← 经常改动
 
 ### 3.1 减少 AssetBundle 数量
 
-- 包太多会导致加载调用频繁、I/O 开销大。  
+- 包太多会导致加载调用频繁、IO 开销大。  
 - 建议每模块合并成 1~2 个 Bundle。  
 - 禁止一个 Prefab 单独一个 Bundle 的极端拆分。
 
@@ -129,52 +129,52 @@ yield return handle;
 ## 结构示例
 
 ```plaintext
-/GameClient/
-/├── Core/                        # 启动、底层、框架、资源、网络
-/│   ├── ABManager/
-/│   ├── Network/
-/│   ├── Utility/
-/│   └── App.cs
-/├── HotUpdate/                   # 热更源码（系统/模块分层）
-/│   ├── Entry/
-/│   ├── UI/
-/│   ├── Battle/
-/│   └── ...
-/├── HotUpdateDll/                # 热更DLL输出
-/│   ├── HotUpdateMain.dll
-/│   ├── UI_Main.dll
-/│   ├── Battle.dll
-/│   └── ...
-/├── Res/                         # 资源分包体系
-/│   ├── Common/
-/│   │   └── Fonts/
-/│   ├── UI/
-/│   ├── Scene/
-/│   ├── Hero/
-/│   ├── Avatar/
-/│   ├── Activity/
-/│   ├── Audio/
-/│   ├── Effect/
-/│   ├── Config/
-/│   ├── CG/
-/│   ├── NPC/
-/│   ├── Patch/
-/│   ├── Test/
-/│   └── ...
-/├── StreamingAssets/             # 首包资源、manifest
-/│   ├── HotUpdateMain.dll
-/│   ├── UI_Main.dll
-/│   ├── manifest.json
-/│   └── ...
-/├── Tools/                       # 自动化脚本
-/│   ├── ABBuilder.cs
-/│   ├── ManifestBuilder.cs
-/│   ├── ResChecker.cs
-/│   └── ...
-/├── Docs/                        # 团队文档
-/│   ├── 资源分包规范.md
-/│   ├── 热更流程说明.md
-/│   ├── 网络协议说明.md
-/│   └── ...
+GameClient
+├── Core                        # 启动、底层、框架、资源、网络
+│   ├── ABManager
+│   ├── Network
+│   ├── Utility
+│   └── App.cs
+├── HotUpdate                   # 热更源码（系统模块分层）
+│   ├── Entry
+│   ├── UI
+│   ├── Battle
+│   └── ...
+├── HotUpdateDll                # 热更DLL输出
+│   ├── HotUpdateMain.dll
+│   ├── UI_Main.dll
+│   ├── Battle.dll
+│   └── ...
+├── Res                         # 资源分包体系
+│   ├── Common
+│   │   └── Fonts
+│   ├── UI
+│   ├── Scene
+│   ├── Hero
+│   ├── Avatar
+│   ├── Activity
+│   ├── Audio
+│   ├── Effect
+│   ├── Config
+│   ├── CG
+│   ├── NPC
+│   ├── Patch
+│   ├── Test
+│   └── ...
+├── StreamingAssets             # 首包资源、manifest
+│   ├── HotUpdateMain.dll
+│   ├── UI_Main.dll
+│   ├── manifest.json
+│   └── ...
+├── Tools                       # 自动化脚本
+│   ├── ABBuilder.cs
+│   ├── ManifestBuilder.cs
+│   ├── ResChecker.cs
+│   └── ...
+├── Docs                        # 团队文档
+│   ├── 资源分包规范.md
+│   ├── 热更流程说明.md
+│   ├── 网络协议说明.md
+│   └── ...
 ```
 
