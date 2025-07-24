@@ -144,36 +144,62 @@ yield return handle;
 | 是否有合理卸载与缓存策略   | 引用计数 + LRU  |
 
 ---
-
-## 五、结构分析
-
-典型手游分包结构推荐：
-
-```
-startup.ab           → 登录、设置
-main_ui.ab           → 主界面
-common_ui.ab         → 公共图集、字体
-characters/
-   ├── warrior.ab
-   ├── mage.ab
-fx/
-   ├── skill_common.ab
-   ├── skill_fire.ab
-scenes/
-   ├── city_1.ab
-   ├── dungeon_3.ab
-```
-
-结合 `AssetBundleManifest` 管理依赖加载与卸载，异步加载、预加载和LRU缓存策略，提升性能和体验。
-
----
-
-## 总结
-
-| 优化维度         | 关键建议                       |
-|------------------|-------------------------------|
-| 分包粒度         | 模块化 + 按需 + 公共依赖抽离   |
-| 加载性能         | 异步加载 + 预加载 + LRU缓存控制 |
-| 包体管理         | 控制首包体积，避免重复打包资源 |
-| 热更适配         | 拆分高频变更资源，便于CDN热更 |
+## 五、MMO结构示例
+ /GameClient/
+├── Core/                   # 主工程底层，不热更，AOT/IL2CPP
+│   ├── App.cs              # 启动入口、框架初始化
+│   ├── ABManager/          # 资源/AB管理
+│   ├── SDK/                # 平台SDK、支付、登录、分享等
+│   ├── Network/            # 底层网络/协议封装
+│   ├── HotUpdateLoader.cs  # 热更DLL加载/桥接
+│   ├── Utility/            # 基础工具类库
+│   ├── Security/           # 加密/反作弊等
+│   └── ...                 
+├── HybridCLR/              # 热更运行时HybridCLR集成
+├── HotUpdate/              # 热更业务代码（DLL项目，分模块/分层，独立编译）
+│   ├── Entry/              
+│   │   └── HotUpdateMain.cs     # 热更主入口，管理整个热更生命周期
+│   ├── UI/                     
+│   │   ├── Main/                # 主界面UI
+│   │   ├── Bag/                 # 背包UI
+│   │   ├── Shop/                # 商店UI
+│   │   └── ...                  
+│   ├── Battle/                  
+│   │   ├── Logic/               # 战斗主逻辑
+│   │   ├── AI/                  # AI模块
+│   │   ├── Skill/               # 技能系统
+│   │   └── ...                  
+│   ├── Activity/                
+│   │   ├── Spring/              # 春节活动
+│   │   ├── Anniversary/         # 周年庆
+│   │   └── ...                  
+│   ├── Config/                  # 配置表/策划表读取逻辑
+│   ├── NetLogic/                # 协议消息解析、业务逻辑处理
+│   ├── GMTool/                  # GM/测试工具
+│   ├── Common/                  # 通用组件、基础库
+│   └── ...                      
+├── HotUpdateDll/            # 热更DLL编译输出，按功能/模块分包
+│   ├── HotUpdateMain.dll
+│   ├── UI_Main.dll
+│   ├── UI_Bag.dll
+│   ├── UI_Shop.dll
+│   ├── Battle.dll
+│   ├── Battle_Arena.dll
+│   ├── Activity_Spring.dll
+│   ├── Config.dll
+│   ├── GMTool.dll
+│   └── ...                      
+├── Res/                     # 资源（对应AB包结构）
+│   ├── Common/
+│   ├── UI/
+│   ├── Battle/
+│   ├── Activity/
+│   ├── Scene/
+│   └── ...
+├── StreamingAssets/         # 首包资源、热更DLL、Manifest等
+│   ├── HotUpdateMain.dll
+│   ├── UI_Main.dll
+│   ├── ...
+│   └── manifest.json
+└── ...
 
