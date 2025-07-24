@@ -125,3 +125,56 @@ yield return handle;
 - 加载顺序、依赖顺序由 AssetBundleManifest 或配置表管理。
 
 ---
+
+## 结构示例
+
+```plaintext
+/GameClient/
+/├── Core/                        # 启动、底层、框架、资源、网络
+/│   ├── ABManager/
+/│   ├── Network/
+/│   ├── Utility/
+/│   └── App.cs
+/├── HotUpdate/                   # 热更源码（系统/模块分层）
+/│   ├── Entry/
+/│   ├── UI/
+/│   ├── Battle/
+/│   └── ...
+/├── HotUpdateDll/                # 热更DLL输出
+/│   ├── HotUpdateMain.dll
+/│   ├── UI_Main.dll
+/│   ├── Battle.dll
+/│   └── ...
+/├── Res/                         # 资源分包体系
+/│   ├── Common/
+/│   │   └── Fonts/
+/│   ├── UI/
+/│   ├── Scene/
+/│   ├── Hero/
+/│   ├── Avatar/
+/│   ├── Activity/
+/│   ├── Audio/
+/│   ├── Effect/
+/│   ├── Config/
+/│   ├── CG/
+/│   ├── NPC/
+/│   ├── Patch/
+/│   ├── Test/
+/│   └── ...
+/├── StreamingAssets/             # 首包资源、manifest
+/│   ├── HotUpdateMain.dll
+/│   ├── UI_Main.dll
+/│   ├── manifest.json
+/│   └── ...
+/├── Tools/                       # 自动化脚本
+/│   ├── ABBuilder.cs
+/│   ├── ManifestBuilder.cs
+/│   ├── ResChecker.cs
+/│   └── ...
+/├── Docs/                        # 团队文档
+/│   ├── 资源分包规范.md
+/│   ├── 热更流程说明.md
+/│   ├── 网络协议说明.md
+/│   └── ...
+```
+
