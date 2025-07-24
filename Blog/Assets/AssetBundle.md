@@ -130,51 +130,32 @@ yield return handle;
 
 ```plaintext
 GameClient
-├── Core                        # 启动、底层、框架、资源、网络
-│   ├── ABManager
-│   ├── Network
-│   ├── Utility
-│   └── App.cs
-├── HotUpdate                   # 热更源码（系统模块分层）
-│   ├── Entry
-│   ├── UI
-│   ├── Battle
-│   └── ...
-├── HotUpdateDll                # 热更DLL输出
-│   ├── HotUpdateMain.dll
-│   ├── UI_Main.dll
-│   ├── Battle.dll
-│   └── ...
-├── Res                         # 资源分包体系
-│   ├── Common
-│   │   └── Fonts
-│   ├── UI
-│   ├── Scene
-│   ├── Hero
-│   ├── Avatar
-│   ├── Activity
-│   ├── Audio
-│   ├── Effect
-│   ├── Config
-│   ├── CG
-│   ├── NPC
-│   ├── Patch
-│   ├── Test
-│   └── ...
-├── StreamingAssets             # 首包资源、manifest
-│   ├── HotUpdateMain.dll
-│   ├── UI_Main.dll
-│   ├── manifest.json
-│   └── ...
-├── Tools                       # 自动化脚本
-│   ├── ABBuilder.cs
-│   ├── ManifestBuilder.cs
-│   ├── ResChecker.cs
-│   └── ...
-├── Docs                        # 团队文档
-│   ├── 资源分包规范.md
-│   ├── 热更流程说明.md
-│   ├── 网络协议说明.md
-│   └── ...
-```
-
+├── Scripts/                            # 所有客户端代码统一入口
+│   ├── Core/                           # 框架层（AOT代码，不可热更）
+│   │   ├── ABManager/                  # AB 加载、缓存、依赖管理
+│   │   ├── Network/                    # 网络通信、协议收发
+│   │   ├── Utility/                    # 时间、日志、加密、工具类
+│   │   └── GameLauncher.cs             # 启动入口、生命周期管理
+│   ├── HotFix/                         # 热更层（HybridCLR 可更新）
+│   │   ├── Entry/                      # 热更入口、初始化流程
+│   │   ├── UI/                         # UI 模块逻辑（各界面）
+│   │   ├── Battle/                     # 战斗系统（角色、技能、AI等）
+│   │   ├── Configs/                    # 配置数据解析器
+│   │   └── ...                         # 其他业务系统
+│
+├── BundleAssets/                      # 参与打包的热更资源目录
+│   ├── Common/                        # 字体、图标、Shader等公共资源
+│   │   └── Fonts/
+│   ├── UI/                            # UI 界面 Prefab 与图集
+│   ├── Scene/                         # 地图块、场景模型
+│   ├── Hero/                          # 角色模型、动画、贴图
+│   ├── FX/                            # 特效资源
+│   ├── Audio/                         # 音乐、音效
+│   └── Configs/                       # JSON 配表等数据文件
+│
+├── StreamingAssets/                  # 首包资源、版本信息（打包时生成）
+│   ├── HotUpdateMain.dll             # 热更主逻辑 DLL
+│   ├── UI_Main.dll                   # 模块化 DLL（可选）
+│   ├── manifest.json                 # Streaming 初始版本描述
+│   └── file_list.txt                 # 初始资源文件清单
+│
