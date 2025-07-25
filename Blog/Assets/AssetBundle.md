@@ -159,10 +159,10 @@ GameClient
 │   ├── manifest.json                 # Streaming 初始版本描述
 │   └── file_list.txt                 # 初始资源文件清单
 │
-# 游戏 AB 包加载流程
+
 ```
 ---
-
+# 游戏 AB 包加载流程
 ### 🔵 **1️⃣ 游戏启动阶段（Game Boot）**  
 ✅ **主要目标**：初始化游戏运行环境，为后续 AB 包加载做准备。  
 
