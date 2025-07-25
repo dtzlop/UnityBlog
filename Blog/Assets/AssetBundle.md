@@ -160,7 +160,7 @@ GameClient
 │   └── file_list.txt                 # 初始资源文件清单
 │
 # 游戏 AB 包加载流程
-
+```
 ---
 
 ### 🔵 **1️⃣ 游戏启动阶段（Game Boot）**  
