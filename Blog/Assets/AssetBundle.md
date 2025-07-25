@@ -159,3 +159,108 @@ GameClient
 │   ├── manifest.json                 # Streaming 初始版本描述
 │   └── file_list.txt                 # 初始资源文件清单
 │
+# 游戏 AB 包加载流程
+
+---
+
+### 🔵 **1️⃣ 游戏启动阶段（Game Boot）**  
+✅ **主要目标**：初始化游戏运行环境，为后续 AB 包加载做准备。  
+
+- **入口函数执行**（`Main` / Unity 的 `Awake` / `Start`）  
+- **平台与环境检测**（iOS / Android / PC）  
+- **初始化基础模块**  
+　- 日志系统  
+　- 配置系统（读取 `Config.json`）  
+　- 热更框架（HybridCLR / ILRuntime 等）  
+
+---
+
+### 🔵 **2️⃣ 资源版本管理（Version Check）**  
+✅ **主要目标**：确保玩家本地资源与服务器一致。  
+
+- **读取本地版本号**（`version.txt`）  
+- **请求服务器版本信息**  
+- **比较版本**  
+　- **一致** → 继续加载本地资源  
+　- **不一致** → 下载/更新 AB 包（热更新）  
+
+---
+
+### 🔵 **3️⃣ AB 包管理器初始化（AssetBundle Manager）**  
+✅ **主要目标**：建立 AB 包索引，知道“什么资源在哪个 AB 包里”。  
+
+- **加载 Manifest 文件**（Unity 打包生成，记录 AB 依赖）  
+- **解析 AB 包依赖表**  
+- **注册加载策略**  
+　- **StreamingAssets**（内置包）  
+　- **PersistentDataPath**（热更包）  
+　- **CDN 网络加载**  
+
+---
+
+### 🔵 **4️⃣ 必要的启动包加载（Bootstrap Bundles）**  
+✅ **主要目标**：加载游戏启动必须的 AB 包。  
+
+- **加载启动场景所需的 AB 包**（UI 框架 / Loading 场景）  
+- **调用 API：**  
+　```csharp  
+　AssetBundle.LoadFromFile(path);  
+　```  
+- **解压并缓存句柄（AssetBundle Manager）**  
+- **维护引用计数，便于后续卸载**  
+
+---
+
+### 🔵 **5️⃣ 主场景资源加载（Main Scene Loading）**  
+✅ **主要目标**：按需加载主场景相关 AB 包。  
+
+- **加载主场景 AB 包及依赖**（通过 Manifest 查表）  
+- **异步加载：**  
+　```csharp  
+　AssetBundle.LoadAssetAsync<T>("AssetName");  
+　```  
+- **更新 Loading UI 进度条**  
+- **实例化资源：**  
+　```csharp  
+　Instantiate(loadedPrefab);  
+　```  
+
+---
+
+### 🔵 **6️⃣ 动态加载阶段（On-demand Loading）**  
+✅ **主要目标**：游戏运行中按需加载其他 AB 包。  
+
+- **触发条件**：进入副本 / 切换 UI / 解锁功能  
+- **检查是否已加载 → 没有则加载**  
+- **异步加载/分帧加载，避免卡顿**  
+- **缓存 & 释放策略：**  
+　- 高频资源常驻（UI、角色）  
+　- 低频资源用完即卸载  
+
+---
+
+### 🔵 **7️⃣ 资源卸载与内存管理**  
+✅ **主要目标**：保证游戏运行稳定，避免 OOM。  
+
+- **卸载未引用 AB 包：**  
+　```csharp  
+　AssetBundle.Unload(false);  
+　```  
+　（释放内存但保留实例化资源）  
+- **彻底卸载（包括实例化对象）：**  
+　```csharp  
+　AssetBundle.Unload(true);  
+　```  
+- **调用 Unity GC 优化：**  
+　```csharp  
+　Resources.UnloadUnusedAssets();  
+　```  
+
+---
+
+### 🔵 **整体流程图**  
+```
+[游戏启动] → [版本检查] → [AB包管理器初始化] →  
+[加载启动必要包] → [加载主场景] →  
+[运行时按需加载] → [资源卸载与内存管理]  
+```  
