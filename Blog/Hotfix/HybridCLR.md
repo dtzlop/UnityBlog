@@ -63,9 +63,11 @@ HotfixEntry.Start()：初始化系统、注册模块
 <img width="296" height="142" alt="QQ20250727-073405" src="https://github.com/user-attachments/assets/4058ca81-3d6c-4909-aa2f-57f4ec2e4480" />
 ---
 日常开发/测试热更逻辑：  
+
 只需要 CompileDll，让 DLL 是最新的。  
 
 大版本升级、改了平台、泛型、接口、AOT DLL等底层结构变化：  
+
 记得 Generate，确保 HybridCLR 运行环境完整。  
 
  | 名称                             | 作用                                                                                                                                                              |
