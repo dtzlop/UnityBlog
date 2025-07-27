@@ -60,6 +60,7 @@ HotfixEntry.Start()：初始化系统、注册模块
 ---
 ## 五、生成
 <img width="296" height="142" alt="QQ20250727-073405" src="https://github.com/user-attachments/assets/4058ca81-3d6c-4909-aa2f-57f4ec2e4480" />
+---
  LinkXml
     生成 link.xml 文件。用于告诉 Unity（IL2CPP）哪些类、方法不能被裁剪。
     热更新和反射相关功能会用到，防止关键代码被删掉。
