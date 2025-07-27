@@ -74,8 +74,8 @@
 
 ## 性能优化（Performance Optimization）
 
-- [性能优化实战：内存、渲染、逻辑](Blog/PerformanceOptimization/PerformanceOptimization.md)
-- [GC 优化与 IL2CPP 热更场景分析](Blog/PerformanceOptimization/GCMemory.md)
+- [性能优化：渲染、内存、Gc](Blog/PerformanceOptimization/PerformanceOptimization.md)
+
 
 ## 多人网络与同步（Multiplayer Networking）
 
