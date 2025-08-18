@@ -1,59 +1,94 @@
-# 渲染优化（Rendering）
+# Unity 商业项目性能优化
 
-**本质问题**  
-Unity项目的渲染瓶颈，根源在于Draw Call/批处理不佳、主线程负载过重、大场景活跃对象太多、同步加载引发卡顿等。随着场景复杂度提升，这些问题会导致性能雪崩、帧率抖动甚至主线程卡死。
+## 1) UGUI / DC
+**原理**  
+- Canvas 是重建单位：子节点一改，就会重建该 Canvas 的批次/几何。  
+- 合批要同材质：同贴图+同 Shader 参数；不同材质/Mask/3D插入会打断合批。  
 
-- **批处理不佳 → Draw Call过高 → 主线程压力大**  
-  - **解决：** 优先用StaticBatching、GPU Instancing、SRP Batcher等合批手段，统一材质和渲染参数，批量提交，显著减少Draw Call数量，让主线程负载可控。
+**脏标记要点**  
+- 三种脏：Layout 脏（尺寸/锚点/布局）、Vertices 脏（几何/文字）、Material 脏（材质/贴图）。  
+- 精确打标：能 SetVerticesDirty() 就别 SetMaterialDirty()；绝不 SetAllDirty()。  
+- 脏的传播：LayoutGroup/ContentSizeFitter 会把布局脏往父级冒泡，一变动就整块重排。  
 
-- **高频动态对象创建销毁 → GC和主线程卡顿**  
-  - **解决：** 所有高频可见物（特效、怪物、子弹等）全部对象池化复用，避免runtime反复new/destroy，消除实例化带来的GC Alloc和帧率波动。
+**优化策略**  
+- 拆 Canvas（动静分离）：高频变动放子 Canvas；静态背景单独 Canvas → 脏在小范围。  
+- 图集化：SpriteAtlas；TMP 用统一材质 preset（描边/阴影一致），保证可合批。  
+- 少布局组件：滚动区不用 ContentSizeFitter，列表对象池+固定尺寸；必要时只 MarkLayoutForRebuild(最小子树)。  
+- 少 Mask：优先 RectMask2D；多层遮罩用 Shader 裁剪。  
+- 控 Overdraw：减少半透明叠层。  
+- 控脏频率：批量改完再赋值；透明度改 CanvasGroup；文本多次变动用 TMP.SetText() 一次性更新。  
 
-- **场景/大地图活跃对象数量爆表 → Update与渲染线性增大**  
-  - **解决：** 按空间分区/逻辑房间划分GameObject，仅激活玩家附近相关对象，其余SetActive(false)或回收，保证每帧只处理必要内容。
+**验证指标**  
+- 菜单页 DC ≤ 20–60；主界面 DC ≤ 50–120。  
+- 改一个数字只重建其子 Canvas；Frame Debugger 里整页 DC 不应大跳。  
 
-- **Camera/Canvas层级无序叠加 → 渲染流程成倍增加**  
-  - **解决：** 严格限制Camera/Canvas数量，合理合并分层，避免无序堆叠导致渲染遍历、排序和Draw Call暴涨。
-
-
----
-
-# 内存优化（Memory）
-
-**本质问题**  
-Unity项目最常见的线上问题之一就是“内存慢涨/爆炸”，表现为长时运行崩溃、卡顿、资源残留、OOM等。资源未释放、对象泄漏、显存占用不控等，都会成为稳定性大敌。
-
-- **内存峰值与持续增长 → 崩溃/回收卡顿/OOM**  
-  - **解决：** 持续监控堆内存和显存峰值，开发期/线上定期Profile，发现内存未降反升、残留对象增多时，及时定位和优化。
-
-- **资源残留/生命周期失控 → 悬挂内存/僵尸资源**  
-  - **解决：** 资源全生命周期主动管理，按需加载、用后及时卸载（如UnloadUnusedAssets/AssetBundle.Unload等），场景切换/回收同步清理。
-
-- **动态对象与资源复用差 → 碎片化和分配高峰**  
-  - **解决：** 不仅对象池，所有大资源（Prefab、Texture、Mesh等）也需池化或统一分配，避免反复分配/回收带来的碎片和内存峰值。
-
-- **引用链/静态变量/事件泄漏 → 难查的慢性泄漏**  
-  - **解决：** 定期用Memory Profiler、快照工具查引用链、静态/委托未解绑对象，防止内存慢性泄漏演变为性能事故。
-
-- **缓存无上限 → 内存雪崩**  
-  - **解决：** 临时/复用缓存用弱引用+定期清理，主动释放不再使用的大数据，杜绝缓存无限累积。
+**面试金句**  
+“UGUI 优化=图集 + 拆 Canvas + 少 Mask + 控 Overdraw；脏标记要小范围、低级别、低频率。”  
 
 ---
 
-# GC优化（Garbage Collection）
+## 2) 内存优化
+- 贴图：关 Read/Write；ASTC/ETC2 压缩；UI 图集。  
+- Mesh：关 Read/Write；尽量 16bit Index；剔除无用通道。  
+- 音频：长音频 Streaming；BGM/语音 Compressed In Memory；大体积关 Preload，按需加载/卸载。  
+- RenderTexture/特效：池化管理，场景或战斗结束清池。  
+- 切场景：解引用 → UnloadUnusedAssets()（必要时再 GC.Collect()）。  
 
-**本质问题**  
-Unity的C# GC是“非实时、停顿型”，高频分配/回收容易引发不可控的帧率抖动、长帧卡死。项目越大，业务越复杂，这种卡顿风险越高。
+**面试金句**  
+“内存守门=关读写、压缩贴图、流式音频、池化大对象、切场景解引用。”  
 
-- **频繁new/destroy → 高GC Alloc → 突发卡顿**  
-  - **解决：** 所有高频业务对象（如特效、子弹、临时数据）池化分配回收，把GC分配变成可控，避免runtime突发GC。
+---
 
-- **热区代码有隐性分配 → GC频发且难排查**  
-  - **解决：** 高频循环、Update、AI逻辑严禁string拼接、List临时分配、LINQ/foreach等会GC Alloc的操作，全部用缓存或原生循环替代。
+## 3) GC 优化
+- 少分配：Update 禁 new、string 拼接、Linq、foreach 装箱、闭包。  
+- 协程：缓存 WaitForSeconds。  
+- 对象池：列表/对象复用，回收前 Reset 状态。  
+- 增量 GC：开启，分摊停顿。  
+- 手动回收：仅在黑屏/加载页。  
+- 配合 UI 脏标记：少打脏、少刷新，避免多次分配+重建。  
 
-- **装箱/类型转换频繁 → 隐性GC峰值**  
-  - **解决：** 用struct代替class、引用缓存、数组池化，极大减少装箱/拆箱与类型分配，是优化GC的“暗线”。
+**验证**  
+- 10 分钟内 GC 次数可控；停顿 P95 ≤ 5–8ms。  
 
-- **大批量回收操作 → GC停顿卡顿**  
-  - **解决：** 关卡切换/场景卸载等批量回收操作，采用分帧/延迟回收，分摊GC压力，避免主线程瞬时卡死。
+**面试金句**  
+“GC=少分配、对象池、增量 GC、回收在加载点；配合 UI 少打脏。”  
 
+---
+
+## 4) AB 包 / Addressables
+- 引用计数：所有 handle 必须 Release/ReleaseInstance。  
+- 循环依赖：会导致卸载无效；用工具在 CI 检查环。  
+- 场景拆包：场景包与共享包分离；常驻包最小化。  
+- 对象池持有资源=强引用，会阻止卸载；要么清池，要么轻量占位。  
+
+**释放流程**  
+```
+var h = Addressables.LoadAssetAsync<T>(key);
+await h.Task;
+Addressables.Release(h);
+Resources.UnloadUnusedAssets();
+```  
+
+**验证**  
+- Memory Profiler 快照 Diff：Texture2D/Mesh/AudioClip 数量下降。  
+- dumpsys meminfo：PSS 峰值回落。  
+
+**面试金句**  
+“AB=解引用彻底、依赖无环、常驻最小；释放后配 UnloadUnusedAssets()。”  
+
+---
+
+## 万能实战案例
+**问题**：安卓中端机 15 分钟掉帧、OOM。  
+**发现**：Profiler 见 GC 频繁；Memory Profiler 里贴图和 RT 上涨；Frame Debugger：大 Canvas 每次数字跳动全重建。  
+**定位**：UI 图集 Read/Write 开；技能 RT new 未复用；列表用 ContentSizeFitter 导致脏扩散；AB 界面关闭未 ReleaseInstance。  
+**改造**：关 Read/Write 改 ASTC；建 RT 池；拆子 Canvas+去掉 ContentSizeFitter；AB 统一封装 Release；增量 GC；TMP.SetText()。  
+**结果**：PSS 峰值 -28%；贴图内存 -35%；GC 间隔从 7s→40s，停顿 12ms→4ms；DC 波动减半。  
+
+---
+
+## 四句总纲
+1. UGUI/DC：图集 + 拆 Canvas + 少 Mask + 控 Overdraw；脏标记=小范围、低级别、低频率。  
+2. 内存：关读写、压缩贴图、音频流式、RT/特效池化；切场景解引用。  
+3. GC：少分配、对象池、增量 GC；回收在加载点，配合少打脏。  
+4. AB：解引用彻底、依赖无环、常驻最小；释放后用 UnloadUnusedAssets() 验证。  
