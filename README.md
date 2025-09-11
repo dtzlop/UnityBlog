@@ -70,7 +70,6 @@
 
 - [排序算法总结（Sorting Algorithms）](Blog/Algorithm/Sorting.md)
 - [数学与插值算法总结（Sorting Algorithms）](Blog/Algorithm/Math_And_Interpolation.md )
-- [数据结构算法总结（Sorting Algorithms）](Blog/Algorithm/DataStructure_Algorithms.md)
 
 ## 性能优化（Performance Optimization）
 
