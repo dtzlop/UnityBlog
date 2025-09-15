@@ -3,14 +3,14 @@
 ---
 
 ## 使用总览（怎么选）
- - 少量固定数据：用 `Array`
- - 动态增删为主：用 `List<T>`
- - 按 Key 秒查：用 `Dictionary<K,V>`
- - 要去重：用 `HashSet<T>`
- - 先进先出：用 `Queue<T>`
- - 后进先出：用 `Stack<T>`
- - 按优先级取最小/最大（.NET 6+）：用 `PriorityQueue<TElement,TPriority>`
- - 多线程：用 `ConcurrentDictionary/ConcurrentQueue` 等
+ - 少量固定数据：用 Array —— 长度固定，不要增删，查最快，省内存。
+ - 动态增删为主：用 List<T> —— 像会自己变大的数组，随便加，查也快。
+ - 按 Key 秒查：用 Dictionary<K,V> —— 键值对，按键查值，不用遍历。
+ - 要去重：用 HashSet<T> —— 自动帮你去掉重复，只存一份。
+ - 先进先出：用 Queue<T> —— 像排队，先来的先走。
+ - 后进先出：用 Stack<T> —— 像叠盘子，后放的先拿。
+ - 按优先级取最小/最大（.NET 6+）：用 PriorityQueue<TElement,TPriority> —— 自动帮你挑最小或最大，适合调度。
+ - 多线程：用 ConcurrentDictionary/ConcurrentQueue 等 —— 内置锁/无锁，多个线程同时用不容易出错，性能比自己写 lock 好。
 
 ---
 
