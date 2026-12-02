@@ -8,7 +8,7 @@ Playable API 是 Unity 提供的一套底层可编程动画系统，允许你以
   
 ### ▶ Animator（AnimatorController）常见问题：  
 - ❌ **状态机臃肿**：AnimatorController 图随角色状态增多变得难以维护  
-- ❌ **资源绑死**：Clip 绑定死在控制器上，运行时无法灵活替换  
+- ❌ **资源绑死**：Clip 绑定在控制器上，运行时替换需借助 AnimatorOverrideController，不够灵活  
 - ❌ **性能开销大**：每个 Animator 都是一个运行时状态机，会增加 CPU / GC 压力  
 - ❌ **事件系统局限**：播放完通知、进度控制等不够自由  
 - ❌ **同步困难**：状态名 + 进度同步很麻烦，修改难以精确控制  
@@ -115,7 +115,7 @@ graph.Play();
 | 玩家基础动作         | FSM 状态控制切换不同 ClipPlayable    |  
 | 技能系统动画         | 动态创建 Graph，按技能配置混合演出   |  
 | 剧情系统动画         | Timeline + Playable 控制镜头与动作    |  
-| 怪物动画             | 纯代码构建 Graph，避免 Animator 开销  |  
+| 怪物动画             | 纯代码构建 Graph，避免 AnimatorController 状态机开销（仍需 Animator 组件作为输出） |  
 | 表情 / 动作扩展      | 使用 LayerMixer + AvatarMask 控制局部 |  
   
 ---  
@@ -131,7 +131,7 @@ graph.Play();
 | 动画混合         | BlendTree 受限                  | 支持任意 Clip 混合              |  
 | RootMotion 控制  | 统一设置                        | 单独设置每个 Clip               |  
 | 事件系统         | 动画事件有限                    | 可自定义帧控制逻辑              |  
-| 运行时注入       | 不支持 Clip 替换                | 支持任意 Clip、动态权重切换     |  
+| 运行时注入       | 需借助 AnimatorOverrideController 替换 Clip | 支持任意 Clip、动态权重切换     |  
 | 同步支持         | 状态名称映射不清晰              | 精确同步播放位置和 Clip 信息    |  
 | 推荐使用场景     | 小项目 / 主角动作不复杂         | MMO / 多角色 / 技能系统        |  
   

@@ -66,7 +66,7 @@ ui_dynamic.ab      ← 高频调整
 ### 3.4 缓存与自动卸载
 
 - 引用计数+LRU缓存策略管理生命周期，定期清理未用Bundle。  
-- AssetBundle.Unload(false) 释放内存但保留已实例化对象。  
+- AssetBundle.Unload(false) 只释放 Bundle 本身的内存，已加载的资源和实例化对象保留（但与 Bundle 断开关联，需 Resources.UnloadUnusedAssets 回收，重复加载会产生重复资源）；Unload(true) 会连同已加载资源一起卸载。  
 
 ### 3.5 资源结构规范
 

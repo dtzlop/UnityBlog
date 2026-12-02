@@ -157,7 +157,7 @@ void OnParticleTrigger() {
 
 | 建议                              | 原因                        |
 |-----------------------------------|-----------------------------|
-| 使用 GPU Instancing 支持的材质    | 降低 drawcall               |
+| 使用 GPU Instancing 支持的材质（仅 Mesh 渲染模式有效） | 降低 drawcall               |
 | 避免过多 SubEmitters 串联        | 会指数级增长粒子            |
 | 减少过多颜色渐变/旋转动画        | CPU -> GPU 数据更新频繁      |
 | 控制粒子最大数量 / Lifetime       | 避免内存爆炸与帧率下降       |

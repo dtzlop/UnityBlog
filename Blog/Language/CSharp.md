@@ -193,7 +193,7 @@ public struct Vector3
     public float x, y, z;
 }
 
-// 使用 in 修饰避免装箱
+// 使用 in 修饰按只读引用传参，避免大结构体拷贝（装箱发生在转为 object/接口时，与 in 无关）
 void Process(in Vector3 vec) { }
 ```
 

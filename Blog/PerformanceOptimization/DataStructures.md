@@ -9,7 +9,7 @@
  - 要去重：用 HashSet<T> —— 自动帮你去掉重复，只存一份。
  - 先进先出：用 Queue<T> —— 像排队，先来的先走。
  - 后进先出：用 Stack<T> —— 像叠盘子，后放的先拿。
- - 按优先级取最小/最大（.NET 6+）：用 PriorityQueue<TElement,TPriority> —— 自动帮你挑最小或最大，适合调度。
+ - 按优先级取最小/最大（.NET 6+，Unity 当前 .NET Standard 2.1 下不可用，需自写二叉堆）：用 PriorityQueue<TElement,TPriority> —— 自动帮你挑最小或最大，适合调度。
  - 多线程：用 ConcurrentDictionary/ConcurrentQueue 等 —— 内置锁/无锁，多个线程同时用不容易出错，性能比自己写 lock 好。
 
 ---
@@ -31,7 +31,7 @@
  - `RemoveAt(i)` O(n)；批量删更慢
  - `foreach` 时改集合直接抛异常
  **解决方案**
- - 预估容量：构造时传 `capacity`，或大批量前 `EnsureCapacity`
+ - 预估容量：构造时传 `capacity`，或大批量前设置 `Capacity` 属性（`List.EnsureCapacity` 是 .NET 6+ API，Unity 不可用）
  - 大量删除：用“交换到末尾再删”（顺序不重要时）
  - 一边遍历一边改：用 `for` 倒序删或先 `ToList()` 再改
  - 清空：`Clear()` 比 `new List<T>()` 少 GC；释放多余容量用 `TrimExcess()`（在稳定期再调）
@@ -53,10 +53,10 @@
  **解决方案**
  - Key 必须不可变；`struct` 做 Key 要实现稳定的 `Equals/GetHashCode`
  - 字符串 Key：常用 `StringComparer.Ordinal` 或 `OrdinalIgnoreCase`
- - 大量插入：先给足容量（装载因子≈0.72），减少扩容
+ - 大量插入：先给足容量（Dictionary 元素数达到桶数才扩容，扩容为约 2 倍的质数并全部重哈希），减少扩容
  - 需要顺序就先 `ToList().Sort(...)` 再用；或选 `SortedDictionary`（基于树，插入查找 O(log n)）
  **容量经验**
- - 预估元素数 `n`，初始容量设 `ceil(n / 0.72)`，可显著减少扩容
+ - 预估元素数 `n`，初始容量直接设 `n`（内部会取 ≥n 的质数）即可避免扩容；0.72 装载因子是旧版非泛型 `Hashtable` 的规则
 
 🎯 4) HashSet<T>
  **典型痛点**
@@ -74,7 +74,7 @@
  - 只做队列/栈语义；预估峰值传容量
  - 滑动窗口或环形缓冲更合适时，自建环形数组，避免扩容
 
-🎯 6) PriorityQueue<TElement,TPriority>（.NET 6+）
+🎯 6) PriorityQueue<TElement,TPriority>（.NET 6+；Unity 不可用，需自写堆或用第三方实现）
  **典型痛点**
  - 不了解复杂度，误用做“查找任意元素”
  **解决方案**
@@ -103,7 +103,7 @@
 
 🎯 1) Vector2/3/4
  **典型痛点**
- - 直接用 `==` 比较，浮点误差导致“看起来相等实际不等”
+ - 直接用 `==` 比较：Unity 已内置 1e-5 的固定容差，大坐标或需要其他精度时并不可靠
  - 每帧反复 `normalized` 触发开方，白亏性能
  **解决方案**
  - 比较用 `sqrMagnitude <= eps` 或 `Mathf.Approximately`（标量）
@@ -129,14 +129,14 @@
  - 忽略齐次坐标，手写投影错位
  **解决方案**
  - 用现成 API：`Matrix4x4.TRS`，`localToWorldMatrix`，`worldToLocalMatrix`
- - 渲染链遵守 `M * V * P` 顺序；点坐标右乘（Unity）
+ - 渲染链遵守 `P * V * M` 顺序；点坐标右乘（Unity 列向量，`P * V * M * v`）
 
 🎯 4) Color / Color32
  **典型痛点**
- - `Update` 里频繁 `new Color` 造成 GC
+ - `Update` 里反复 `renderer.material.color = ...` 会实例化材质副本；`mesh.colors` 每次返回新数组产生 GC（`new Color` 是结构体，本身无 GC）
  - Gamma/Linear 色彩空间混用，颜色发灰或偏亮
  **解决方案**
- - 复用静态颜色或缓存 `Color`/`Color32`
+ - 改颜色用 `MaterialPropertyBlock`/`sharedMaterial`；网格颜色用 `GetColors/SetColors` 复用 List
  - 项目统一色彩空间；贴图、灯光、后处理设置一致
  - 写像素或网格颜色多时优先 `Color32`（字节）
 
@@ -166,7 +166,7 @@
  - 直接取反 `~mask`，一不小心全层生效
  **解决方案**
  - 写法：`((1 << layer) & mask) != 0`
- - 只用加法组合需要的层，不用取反
+ - 用按位或 `|` 组合需要的层（用 `+` 遇到重复层会进位出错）；排除某层用 `~(1 << layer)`
 
 🎯 8) AnimationCurve / Gradient
  **典型痛点**

@@ -56,6 +56,6 @@ Vector3 bezier = Vector3.Lerp(pos1, pos2, t);
 | Quaternion.Slerp      | 旋转平滑          |
 | Mathf.SmoothStep      | 缓进缓出插值      |
 | Mathf.MoveTowards     | 匀速移动          |
-| Mathf.DeltaAngle      | 角度差平滑过渡    |
+| Mathf.LerpAngle       | 角度平滑过渡（处理 360° 环绕） |
 
 ---

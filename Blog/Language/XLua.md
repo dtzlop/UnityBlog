@@ -84,8 +84,8 @@ CS.UnityEngine.Debug.Log("调用C#方法打印日志")
 
 ```lua
 function WaitAndPrint()
-    coroutine.yield(1)
-    print("1秒后打印")
+    coroutine.yield(1) -- 只是挂起并返回1，不会等待1秒；需外部（如C#协程计时后）再次resume
+    print("再次resume后才打印")
 end
 
 local co = coroutine.create(WaitAndPrint)
@@ -97,7 +97,7 @@ coroutine.resume(co)
 ## 6. Lua 表(table)与 C# 字典转换
 
 ```csharp
-// Lua table传入C#时自动转为Dictionary<string, object>
+// Lua table需通过Get/Cast显式映射为Dictionary<string, object>（值拷贝，之后互不影响）
 LuaEnv luaenv = new LuaEnv();
 luaenv.DoString(@"
     tbl = { key1 = 'value1', key2 = 10 }
@@ -112,7 +112,8 @@ Debug.Log(dict["key1"]); // 输出value1
 ## 7. Lua 垃圾回收与内存管理
 
 ```csharp
-luaenv.Tick(); // 调用LuaEnv.Tick主动触发GC，避免频繁卡顿
+luaenv.Tick(); // 定期调用，释放C#侧已不再持有的LuaTable/LuaFunction引用；它不执行Lua GC
+luaenv.GcStep(100); // Lua GC用FullGc/GcStep（或collectgarbage）控制，分步回收减少停顿
 ```
 
 ---
@@ -174,7 +175,8 @@ luaenv.DoString(@"
     end
 ");
 
-button.onClick:AddListener(luaenv.Global.Get<LuaFunction>("OnClick"));
+// UnityAction 需加入 [CSharpCallLua] 列表
+button.onClick.AddListener(luaenv.Global.Get<UnityEngine.Events.UnityAction>("OnClick"));
 ```
 
 ---
@@ -190,6 +192,7 @@ button.onClick:AddListener(luaenv.Global.Get<LuaFunction>("OnClick"));
 ## 14. XLua Delegate 绑定技巧
 
 ```csharp
+[CSharpCallLua]
 public delegate void MyDelegate(int val);
 
 luaenv.DoString(@"
@@ -209,7 +212,7 @@ del(100);
 ```lua
 local s = "hello world"
 print(s:sub(1,5)) -- hello
-print(s:gsub("world","XLua")) -- hello XLua
+print(s:gsub("world","XLua")) -- hello XLua	1（gsub返回结果串和替换次数）
 ```
 
 ---
@@ -276,7 +279,7 @@ log("调试信息")
 ```plaintext
 - 减少Lua-C#交互调用次数  
 - 复用Lua表和委托  
-- 主动调用luaenv.Tick减少GC停顿  
+- 定期调用luaenv.Tick释放失效引用；用GcStep分步回收减少GC停顿  
 - 缓存LuaFunction和CS对象引用  
 - 合理使用struct与class互转
 ```

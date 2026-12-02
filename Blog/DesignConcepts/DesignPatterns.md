@@ -238,6 +238,7 @@ public interface ICommand
 public class MoveCommand : ICommand
 {
     private Vector3 position;
+    private Vector3 previousPosition;
     private Transform player;
 
     public MoveCommand(Transform player, Vector3 position)
@@ -246,9 +247,13 @@ public class MoveCommand : ICommand
         this.position = position;
     }
 
-    public void Execute() => player.position = position;
+    public void Execute()
+    {
+        previousPosition = player.position;
+        player.position = position;
+    }
 
-    public void Undo() => player.position = Vector3.zero; // 撤销
+    public void Undo() => player.position = previousPosition; // 撤销
 }
 
 public class InputHandler : MonoBehaviour

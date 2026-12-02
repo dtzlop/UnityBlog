@@ -164,7 +164,7 @@ void Update()
 | 接口/方法                          | 说明                         |
 |------------------------------------|------------------------------|
 | `Schedule()`                       | 单线程任务调度               |
-| `ScheduleParallelFor(len, batch)` | 并行调度                     |
+| `Schedule(len, batch)`            | 并行调度（IJobParallelFor）  |
 | `Schedule(dependsOn)`             | 设置依赖 Job                 |
 | `Complete()`                       | 阻塞等待 Job 完成            |
 | `Dispose()`                        | NativeArray 释放内存         |

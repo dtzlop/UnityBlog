@@ -60,9 +60,9 @@
 
 ##  Sequencer Camera
 
-> 为 Timeline 专用的相机，方便动画演出控制。
-- 配合 Unity Timeline 使用；
-- 支持 Cutscene、镜头帧控制。
+> 按顺序依次激活一组子相机，每台可设置停留时长和混合方式。
+- 可配置循环播放；
+- 适合不依赖 Timeline 的简单镜头序列演出。
 
 ---
 

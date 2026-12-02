@@ -22,9 +22,9 @@
   - **Scale With Screen Size**：根据屏幕大小缩放UI。
   - **Constant Physical Size**：根据物理尺寸（如DPI）保持UI元素的物理大小恒定。
 
-- **Scale Factor**：整数值，用于调整UI元素的大小。没有固定选项，用户可以输入任意正整数。
+- **Scale Factor**：浮点数，用于调整UI元素的大小。没有固定选项，用户可以输入任意正数。
 
-- **Reference Pixels Per Unit**：整数值，定义UI元素的单位大小与像素的关系。没有固定选项，用户可以输入任意正整数。
+- **Reference Pixels Per Unit**：浮点数，定义UI元素的单位大小与像素的关系。没有固定选项，用户可以输入任意正数。
 
 ## Graphic Raycaster 组件
 
@@ -59,7 +59,7 @@
 
 ## 优化文本渲染
 
-- **TextMeshPro**: 使用TextMeshPro减少Draw Call，特别是复杂文本。
+- **TextMeshPro**: 提升文本清晰度与排版效率；同字体材质才能合批，描边/精灵等额外材质反而可能增加 Draw Call。
 - **字体图集**: 使用字体图集减少字体渲染的Draw Call。
 
 ## Mask和Stencil使用
@@ -69,7 +69,7 @@
 
 ## 动态和静态UI分离
 
-- **静态UI**: 预先烘焙成大图（如背景），减少动态UI的Draw Call。
+- **静态UI**: 与频繁变化的UI放在不同Canvas，避免动态元素一变就触发整个Canvas重建（Rebuild）。
 - **动态UI**: 只动态生成变动的部分，减少创建和销毁操作。
 
 ## 减少复杂的效果

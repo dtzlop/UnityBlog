@@ -210,7 +210,7 @@ abstract class GameObject {
 ## 15. Promise 和异步（Promise & Async/Await）
 
 ```typescript
-async function loadAsset(url: string): Promise<Image> {
+async function loadAsset(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);

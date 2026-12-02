@@ -9,7 +9,7 @@
 
 - **Movement Type**：`Elastic` - 选择了弹性滚动。当滚动超出内容区域时，会有弹回效果，返回到内容区域内。
 
-- **Elasticity**：`0.1` - 控制弹性滚动的强度。值越大，弹回效果越强。
+- **Elasticity**：`0.1` - 控制回弹所需的时间。值越大，回弹越慢越柔和。
 
 - **Inertia**：`勾选` - 启用惯性滚动。当用户停止滚动后，滚动会根据速度继续一段时间，然后逐渐停止。
 
@@ -17,7 +17,7 @@
 
 - **Scroll Sensitivity**：`1` - 定义滚动的灵敏度。值为1时表示默认灵敏度，调整此值可以改变滚动的快慢。
 
-- **Viewport**：`: Viewport (Rect Transform)` - 定义了可视区域，通常是`Scroll Rect`的父级`RectTransform`，用于裁剪内容。
+- **Viewport**：`: Viewport (Rect Transform)` - 定义了可视区域，通常是`Scroll Rect`的子物体、`Content`的父级`RectTransform`，用于裁剪内容。
 
 - **Horizontal Scrollbar**：`: Scrollbar Horizontal (Scrollbar)` - 指定了水平滚动条。如果设置了，用户可以看到和使用水平滚动条进行滚动。
 
@@ -47,7 +47,7 @@
 
 ### 1. **设置ScrollView**
 
-- 使用UGUI的`ScrollView`组件，确保它的`Content`是一个`Vertical Layout Group`或`Horizontal Layout Group`，取决于你的滚动方向。
+- 使用UGUI的`ScrollView`组件，`Content`上**不要**挂`Vertical Layout Group`或`Horizontal Layout Group`（Layout Group 会覆盖代码手动设置的位置），由代码计算`Content`尺寸和每一项的位置。
 
 ### 2. **创建模板项**
 
@@ -77,6 +77,7 @@ public class InfiniteScroll : MonoBehaviour
 
     void InitializeItems()
     {
+        scrollRect.content.sizeDelta = new Vector2(scrollRect.content.sizeDelta.x, dataList.Count * itemPrefab.rect.height);
         for (int i = 0; i < poolSize; i++)
         {
             RectTransform newItem = Instantiate(itemPrefab, scrollRect.content);
@@ -88,24 +89,8 @@ public class InfiniteScroll : MonoBehaviour
 
     void OnScroll(Vector2 pos)
     {
-        CheckReload();
-    }
-
-    void CheckReload()
-    {
-        float viewportHeight = scrollRect.viewport.rect.height;
-        float contentHeight = scrollRect.content.rect.height;
-        float currentPosition = scrollRect.content.anchoredPosition.y;
-
-        // 检测是否需要加载顶部或底部的数据
-        if (currentPosition > (contentHeight - viewportHeight)) // 接近底部
-        {
-            UpdateContent(1); // 加载更多到顶部
-        }
-        else if (currentPosition < viewportHeight) // 接近顶部
-        {
-            UpdateContent(-1); // 加载更多到底部
-        }
+        // 每次滚动都按当前位置刷新可见项，不能只在接近顶部/底部时刷新，否则滑到中段会出现空白
+        UpdateContent(scrollRect.velocity.y >= 0 ? 1 : -1);
     }
 
     void UpdateContent(int direction)
@@ -124,8 +109,8 @@ public class InfiniteScroll : MonoBehaviour
                 item.gameObject.SetActive(true);
                 // 这里假设有一个方法来更新UI项目的内容
                 UpdateItem(item, dataList[dataIndex]);
-                // 重置位置，根据滚动方向调整
-                item.anchoredPosition = new Vector2(item.anchoredPosition.x, dataIndex * item.rect.height);
+                // 重置位置：Content 顶部锚点、向下排列，所以 y 取负
+                item.anchoredPosition = new Vector2(item.anchoredPosition.x, -dataIndex * item.rect.height);
             }
             else
             {

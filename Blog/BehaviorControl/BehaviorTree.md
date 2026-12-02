@@ -63,8 +63,9 @@
 
 ```text
 [Selector]
- ├── [Condition: InAttackRange?]
- ├── [Action: Attack]
+ ├── [Sequence]
+ │    ├── [Condition: InAttackRange?]
+ │    └── [Action: Attack]
  └── [Action: MoveToTarget]
 ```
 
@@ -78,12 +79,14 @@
 ## 💡 四、行为树实战示例
 
 ```text
-[Sequence]
- ├── [Condition: HasTarget]
- ├── [Selector]
- │    ├── [Condition: InAttackRange]
- │    ├── [Action: Attack]
- │    └── [Action: MoveToTarget]
+[Selector]
+ ├── [Sequence]
+ │    ├── [Condition: HasTarget]
+ │    └── [Selector]
+ │         ├── [Sequence]
+ │         │    ├── [Condition: InAttackRange]
+ │         │    └── [Action: Attack]
+ │         └── [Action: MoveToTarget]
  └── [Action: Idle]
 ```
 

@@ -10,7 +10,7 @@
 |------------------------|--------------------------------------------|
 | `runtimeAnimatorController` | 绑定的控制器资源                       |
 | `applyRootMotion`      | 是否启用 Root Motion                       |
-| `avatar`               | 骨骼信息（仅对 Humanoid 模型有效）        |
+| `avatar`               | 骨骼映射信息（Humanoid 必需，Generic 可选）|
 | `speed`                | 全局播放速度                               |
 | `Get/SetXXX()`         | 设置参数（触发状态切换）                  |
 
@@ -40,7 +40,7 @@
 
 | 属性             | 说明                                         |
 |------------------|----------------------------------------------|
-| `Has Exit Time`  | 是否等待当前动画播放完再过渡                  |
+| `Has Exit Time`  | 是否等播放到 Exit Time 才允许过渡（不一定是播放完） |
 | `Exit Time`      | 动画播放到多少时间点触发过渡（0~1）          |
 | `Transition Duration` | 跨状态过渡时间（越短越干脆）           |
 | `Conditions`     | 条件驱动（参数判断）                         |

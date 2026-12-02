@@ -121,7 +121,7 @@ public class Selector : BTNode {
 ```csharp
 float EvaluateAttackWeight() {
     float weight = 0f;
-    weight += (1 - hero.HealthPercent) * 50;  // 低血量攻击意愿降低
+    weight += hero.HealthPercent * 50;  // 低血量攻击意愿降低
     weight += DistanceToEnemy() < 5 ? 30 : 0;  // 近距离优先攻击
     weight -= SkillOnCooldown() ? 20 : 0;     // 技能冷却降低权重
     return Mathf.Clamp(weight, 0, 100);

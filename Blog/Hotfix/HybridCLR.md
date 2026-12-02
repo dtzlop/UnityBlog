@@ -45,12 +45,12 @@ Assets/
 
 2. 动态加载热更DLL（Hotfix.dll）  
    - 资源管理器负责检测/拉取最新热更包  
-   - 使用HybridCLR的Assembly.Load(byte[]) API加载DLL与元数据补充文件  
+   - 先用 `RuntimeApi.LoadMetadataForAOTAssembly` 加载补充元数据（AOT 泛型），再用 `Assembly.Load(byte[])` 加载热更 DLL
    - 桥接层主动反射获取热更入口类型及核心委托  
 
 3. 初始化热更域与全局上下文  
    - 热更入口（HotfixEntry）负责全局IoC容器初始化，模块自动注册，核心服务单例构建  
-   - 注重跨域委托、接口适配与模块热插拔，避免冷热代码混用  
+   - 注重接口约定与模块热插拔；HybridCLR 中热更与 AOT 代码共享同一运行时，无需 ILRuntime 式的跨域适配器  
 
 4. 驱动流程状态机（ProcedureManager）  
    - 热更域流程管理器接管游戏主流程  
@@ -81,7 +81,7 @@ Assets/
 | 主流程     | ✅        | 登录、选角、战斗状态管理     |  
 | 核心逻辑   | ✅        | 战斗、技能、AI等游戏核心逻辑 |  
 | 功能模块   | ✅        | 任务、背包、邮件等           |  
-| 桥接层     | ❌        | MonoBehaviour桥接，主包实现  |
+| 桥接层     | ❌        | MonoBehaviour桥接，主包实现（项目选型；热更程序集加载后其 MonoBehaviour 也可直接挂载） |
 
 ---
 ## 五、生成
@@ -97,10 +97,10 @@ Assets/
  | 名称                             | 作用                                                                                                                                                              |
  |----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
  | LinkXml                          | 生成 link.xml 文件，指定需要保留的类型和方法，防止 IL2CPP 裁剪掉热更新和反射需要的代码。如果缺少，运行时可能找不到关键类型或方法，导致热更新失败。                |
- | MethodBridgeAndReversePInvokeWrapper | 生成方法桥（MethodBridge）和反向 P/Invoke 封装代码，用于 AOT（IL2CPP）平台上 C# 与原生 C++ 代码互相调用。确保热更新代码能与主工程底层顺利通信。               |
- | AOTGenericReference              | 生成 AOT 泛型引用配置。由于 IL2CPP 平台下泛型代码不会全部生成，必须提前声明。保证热更新 DLL 里新用到的泛型类型能够被正确加载和实例化，避免运行时崩溃。        |
- | Il2CppDef                        | 生成 Il2CppDef 文件，记录所有 AOT 补充 DLL 涉及的类型和方法元数据信息。让 HybridCLR 在运行时能识别并查找这些类型和方法，保障热更逻辑顺利运行。                |
- | AOTDlls                          | 收集并生成所有 AOT 环境下需要的补充 DLL 文件。这些 DLL 会被打包进安装包或热更包，保证在安卓、iOS、WebGL 等平台热更逻辑可以被正确加载和执行。                  |
+ | MethodBridgeAndReversePInvokeWrapper | 生成方法桥（MethodBridge）和反向 P/Invoke 封装代码：前者用于解释器与 AOT 原生函数之间的参数传递与互相调用，后者用于原生代码回调热更（解释执行）的函数。                                 |
+ | AOTGenericReference              | 生成 AOT 泛型引用参考文件（AOTGenericReferences.cs），列出热更代码用到的 AOT 泛型实例，仅作参考：可据此在主包中显式引用以生成原生实现提升性能；缺失的泛型实例由补充元数据解决，不是必须项。 |
+ | Il2CppDef                        | 根据当前 Unity 版本生成 HybridCLR 运行时所需的宏定义等 IL2CPP 相关代码，使 libil2cpp 改造代码适配当前 Unity 版本。                                              |
+ | AOTDlls                          | 生成裁剪后的 AOT 程序集（如 mscorlib.dll），作为补充元数据 DLL 改为 .bytes 随包或热更资源下发，运行时由 `RuntimeApi.LoadMetadataForAOTAssembly` 加载，解决 AOT 泛型问题。 |
  | All                              | 一键生成所有上述内容，适合新项目首次集成或需要整体重新生成依赖文件时使用。省时省力，确保所有必须配置和文件都已就绪。                                           |
 
 
