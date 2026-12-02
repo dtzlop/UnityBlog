@@ -8,7 +8,7 @@ GPU 动画通过将动画运算从 CPU 转移到 GPU，大幅度减少每帧的�
 
 ### ✅ 核心机制：
 
-- **动画数据纹理化（Animation Texture）**：将每帧骨骼矩阵或顶点偏移数据预烘焙到纹理中，每一像素代表一个矩阵的分量。
+- **动画数据纹理化（Animation Texture）**：将每帧骨骼矩阵或顶点偏移数据预烘焙到纹理中，每个像素存储矩阵的一行（RGBA 对应 4 个分量）。
 - **Shader 动态采样动画**：在 Shader 顶点阶段，根据当前动画时间帧采样贴图数据，计算顶点变换。
 - **GPU Instancing**：每个实例独立动画参数，使用统一网格和材质，避免大量 Draw Call。
 - **跳过 Animator 系统**：完全绕过 Unity Animator 和 SkinnedMeshRenderer，大幅减轻 CPU 负担。
@@ -22,8 +22,8 @@ GPU 动画通过将动画运算从 CPU 转移到 GPU，大幅度减少每帧的�
 #### 🥣 1.1 烘焙动画纹理
 
 - 将 FBX 或 Humanoid 动画导出为每帧的骨骼变换矩阵。
-- 写入 `Texture2D`，每 4 个像素为一个 `Matrix4x4`。
-- 示例纹理大小：`1024 x 256`，可容纳 `256` 帧、`64` 骨骼。
+- 写入 `Texture2D`，每 4 个像素为一个 `Matrix4x4`：横向是骨骼（每根骨骼占 4 列），纵向是帧。
+- 示例纹理大小：`256 x 256`，可容纳 `64` 骨骼（64 × 4 = 256 列）、`256` 帧。
 
 ```csharp
 for (int frame = 0; frame < frameCount; frame++) {
@@ -49,19 +49,19 @@ for (int frame = 0; frame < frameCount; frame++) {
 #### 2.1 基础结构：
 
 - 顶点阶段采样矩阵并变换顶点位置。
+- 顶点着色器没有屏幕空间导数，无法自动选择 mip，必须用 `tex2Dlod` 显式指定 mip 0（URP 下用 `SAMPLE_TEXTURE2D_LOD`）；`tex2D` 在顶点阶段多数平台会编译失败。
+- 采样坐标要和烘焙时对齐：x 对应 `bone * 4 + i`，y 对应帧，并加 0.5 取像素中心。
 
 ```hlsl
+// _AnimTexSize = (宽, 高)，贴图需关闭 mipmap、Filter 设为 Point
 float4x4 SampleBoneMatrix(float animFrame, float boneIndex) {
-    float row = boneIndex * 4.0 / _AnimTexSize.y;
-    float2 uv0 = float2(animFrame / _AnimTexSize.x, row + 0.0 / _AnimTexSize.y);
-    float2 uv1 = float2(animFrame / _AnimTexSize.x, row + 1.0 / _AnimTexSize.y);
-    float2 uv2 = float2(animFrame / _AnimTexSize.x, row + 2.0 / _AnimTexSize.y);
-    float2 uv3 = float2(animFrame / _AnimTexSize.x, row + 3.0 / _AnimTexSize.y);
+    float v = (floor(animFrame) + 0.5) / _AnimTexSize.y;
+    float baseX = boneIndex * 4.0;
 
-    float4 r0 = tex2D(_AnimTex, uv0);
-    float4 r1 = tex2D(_AnimTex, uv1);
-    float4 r2 = tex2D(_AnimTex, uv2);
-    float4 r3 = tex2D(_AnimTex, uv3);
+    float4 r0 = tex2Dlod(_AnimTex, float4((baseX + 0.5) / _AnimTexSize.x, v, 0, 0));
+    float4 r1 = tex2Dlod(_AnimTex, float4((baseX + 1.5) / _AnimTexSize.x, v, 0, 0));
+    float4 r2 = tex2Dlod(_AnimTex, float4((baseX + 2.5) / _AnimTexSize.x, v, 0, 0));
+    float4 r3 = tex2Dlod(_AnimTex, float4((baseX + 3.5) / _AnimTexSize.x, v, 0, 0));
 
     return float4x4(r0, r1, r2, r3);
 }
@@ -95,6 +95,8 @@ public class GPUAnimationController : MonoBehaviour {
     private Renderer rend;
     private float animTime;
     public float animSpeed = 1f;
+    public float frameRate = 30f;
+    public int frameCount = 60;
 
     void Start() {
         mpb = new MaterialPropertyBlock();
@@ -103,7 +105,8 @@ public class GPUAnimationController : MonoBehaviour {
 
     void Update() {
         animTime += Time.deltaTime * animSpeed;
-        mpb.SetFloat("_AnimFrame", animTime);
+        float frame = (animTime * frameRate) % frameCount;
+        mpb.SetFloat("_AnimFrame", frame);
         rend.SetPropertyBlock(mpb);
     }
 }
