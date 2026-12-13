@@ -1,3 +1,7 @@
+## AI
+
+- [AI思想](Blog/AI/AI思想.md)
+
 ## 编程思想（Design Concepts）
 
 - [编程范式（Programming Paradigms）](Blog/DesignConcepts/ProgrammingParadigms.md)
