@@ -1,6 +1,7 @@
 ## AI
 
 - [AI思想](Blog/AI/AI思想.md)
+- [用 AI 做复杂项目，怎么拆、怎么验、怎么回头](Blog/AI/用AI做复杂项目.md) · [思维导图](Blog/AI/images/09-ai-project-map.svg)
 
 ## 编程思想（Design Concepts）
 
