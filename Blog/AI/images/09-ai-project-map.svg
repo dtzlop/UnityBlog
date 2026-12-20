@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="930" viewBox="0 0 1680 930" role="img" aria-labelledby="title desc">
+  <title id="title">用 AI 做复杂项目的整体思维导图</title>
+  <desc id="desc">围绕可分解、可验证、可回溯展开六个分支。左侧从上到下是终态与依据、依赖与风险、局部施工。右侧从上到下是独立验收、外置记忆、回溯纠错。</desc>
+  <style>
+    text {font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#192F41}
+    .leaf {font-size:31px;font-weight:500}
+    .heading {font-size:31px;font-weight:700;fill:white}
+    .num {font-family:Arial,sans-serif;font-size:22px;font-weight:700}
+    .main {font-size:39px;font-weight:700;fill:white}
+    .sub {font-size:24px;font-weight:500;fill:#D5EBF0}
+    .links {stroke-linecap:round;stroke-linejoin:round;fill:none}
+  </style>
+  <rect width="1680" height="930" rx="36" fill="#FCF8EF"/>
+  <g aria-label="终态与依据">
+    <g class="links" stroke="#116854">
+      <path d="M 685 406 C 616 406 680 165 607 165" stroke-width="8"/>
+      <path d="M 370 165 C 319 165 357 71 300 71 M 371 165 H 300 M 370 165 C 319 165 357 259 300 259" stroke-width="4.5"/>
+      <path d="M 300 71 H 47 M 300 165 H 47 M 300 259 H 47" stroke-width="3" stroke-opacity=".45"/>
+      <g fill="#116854" stroke="none">
+        <circle cx="300" cy="71" r="6"/><circle cx="300" cy="165" r="6"/><circle cx="300" cy="259" r="6"/>
+      </g>
+    </g>
+    <rect x="367" y="119" width="250" height="92" rx="46" fill="#116854"/>
+    <circle cx="406" cy="165" r="23" fill="#DDF0E7"/>
+    <text class="num" text-anchor="middle" x="406" y="173" style="fill:#116854">01</text>
+    <text class="heading" text-anchor="middle" x="520" y="176">终态与依据</text>
+    <text class="leaf" text-anchor="middle" x="173" y="55">定义可观察的结果</text>
+    <text class="leaf" text-anchor="middle" x="173" y="149">核对资料与版本</text>
+    <text class="leaf" text-anchor="middle" x="173" y="243">把假设单独列出</text>
+  </g>
+  <g aria-label="依赖与风险">
+    <g class="links" stroke="#674590">
+      <path d="M 685 465 C 616 465 680 465 607 465" stroke-width="8"/>
+      <path d="M 370 465 C 319 465 357 371 300 371 M 371 465 H 300 M 370 465 C 319 465 357 559 300 559" stroke-width="4.5"/>
+      <path d="M 300 371 H 47 M 300 465 H 47 M 300 559 H 47" stroke-width="3" stroke-opacity=".45"/>
+      <g fill="#674590" stroke="none">
+        <circle cx="300" cy="371" r="6"/><circle cx="300" cy="465" r="6"/><circle cx="300" cy="559" r="6"/>
+      </g>
+    </g>
+    <rect x="367" y="419" width="250" height="92" rx="46" fill="#674590"/>
+    <circle cx="406" cy="465" r="23" fill="#EEE6F6"/>
+    <text class="num" text-anchor="middle" x="406" y="473" style="fill:#674590">02</text>
+    <text class="heading" text-anchor="middle" x="520" y="476">依赖与风险</text>
+    <text class="leaf" text-anchor="middle" x="173" y="355">列出前置条件</text>
+    <text class="leaf" text-anchor="middle" x="173" y="449">反查影响范围</text>
+    <text class="leaf" text-anchor="middle" x="173" y="543">先验证高风险前提</text>
+  </g>
+  <g aria-label="局部施工">
+    <g class="links" stroke="#235D9E">
+      <path d="M 685 524 C 616 524 680 765 607 765" stroke-width="8"/>
+      <path d="M 370 765 C 319 765 357 671 300 671 M 371 765 H 300 M 370 765 C 319 765 357 859 300 859" stroke-width="4.5"/>
+      <path d="M 300 671 H 47 M 300 765 H 47 M 300 859 H 47" stroke-width="3" stroke-opacity=".45"/>
+      <g fill="#235D9E" stroke="none">
+        <circle cx="300" cy="671" r="6"/><circle cx="300" cy="765" r="6"/><circle cx="300" cy="859" r="6"/>
+      </g>
+    </g>
+    <rect x="367" y="719" width="250" height="92" rx="46" fill="#235D9E"/>
+    <circle cx="406" cy="765" r="23" fill="#E1ECFA"/>
+    <text class="num" text-anchor="middle" x="406" y="773" style="fill:#235D9E">03</text>
+    <text class="heading" text-anchor="middle" x="520" y="776">局部施工</text>
+    <text class="leaf" text-anchor="middle" x="173" y="655">按需加载上下文</text>
+    <text class="leaf" text-anchor="middle" x="173" y="749">先跑通一个实例</text>
+    <text class="leaf" text-anchor="middle" x="173" y="843">同一处只让一人改</text>
+  </g>
+  <g aria-label="独立验收">
+    <g class="links" stroke="#AF481D" transform="translate(1680 0) scale(-1 1)">
+      <path d="M 685 406 C 616 406 680 165 607 165" stroke-width="8"/>
+      <path d="M 370 165 C 319 165 357 71 300 71 M 371 165 H 300 M 370 165 C 319 165 357 259 300 259" stroke-width="4.5"/>
+      <path d="M 300 71 H 47 M 300 165 H 47 M 300 259 H 47" stroke-width="3" stroke-opacity=".45"/>
+      <g fill="#AF481D" stroke="none">
+        <circle cx="300" cy="71" r="6"/><circle cx="300" cy="165" r="6"/><circle cx="300" cy="259" r="6"/>
+      </g>
+    </g>
+    <rect x="1063" y="119" width="250" height="92" rx="46" fill="#AF481D"/>
+    <circle cx="1102" cy="165" r="23" fill="#FBE6D6"/>
+    <text class="num" text-anchor="middle" x="1102" y="173" style="fill:#AF481D">04</text>
+    <text class="heading" text-anchor="middle" x="1216" y="176">独立验收</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="55">先独立推导预期</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="149">用反例排除错解</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="243">核对实际运行结果</text>
+  </g>
+  <g aria-label="外置记忆">
+    <g class="links" stroke="#126779" transform="translate(1680 0) scale(-1 1)">
+      <path d="M 685 465 C 616 465 680 465 607 465" stroke-width="8"/>
+      <path d="M 370 465 C 319 465 357 371 300 371 M 371 465 H 300 M 370 465 C 319 465 357 559 300 559" stroke-width="4.5"/>
+      <path d="M 300 371 H 47 M 300 465 H 47 M 300 559 H 47" stroke-width="3" stroke-opacity=".45"/>
+      <g fill="#126779" stroke="none">
+        <circle cx="300" cy="371" r="6"/><circle cx="300" cy="465" r="6"/><circle cx="300" cy="559" r="6"/>
+      </g>
+    </g>
+    <rect x="1063" y="419" width="250" height="92" rx="46" fill="#126779"/>
+    <circle cx="1102" cy="465" r="23" fill="#DEF0F1"/>
+    <text class="num" text-anchor="middle" x="1102" y="473" style="fill:#126779">05</text>
+    <text class="heading" text-anchor="middle" x="1216" y="476">外置记忆</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="355">记录决定和理由</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="449">关联版本与证据</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="543">留下疑点和下一步</text>
+  </g>
+  <g aria-label="回溯纠错">
+    <g class="links" stroke="#A13957" transform="translate(1680 0) scale(-1 1)">
+      <path d="M 685 524 C 616 524 680 765 607 765" stroke-width="8"/>
+      <path d="M 370 765 C 319 765 357 671 300 671 M 371 765 H 300 M 370 765 C 319 765 357 859 300 859" stroke-width="4.5"/>
+      <path d="M 300 671 H 47 M 300 765 H 47 M 300 859 H 47" stroke-width="3" stroke-opacity=".45"/>
+      <g fill="#A13957" stroke="none">
+        <circle cx="300" cy="671" r="6"/><circle cx="300" cy="765" r="6"/><circle cx="300" cy="859" r="6"/>
+      </g>
+    </g>
+    <rect x="1063" y="719" width="250" height="92" rx="46" fill="#A13957"/>
+    <circle cx="1102" cy="765" r="23" fill="#F8E4E9"/>
+    <text class="num" text-anchor="middle" x="1102" y="773" style="fill:#A13957">06</text>
+    <text class="heading" text-anchor="middle" x="1216" y="776">回溯纠错</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="655">找到最早的误判</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="749">标记受影响的结论</text>
+    <text class="leaf" text-anchor="middle" x="1507" y="843">修正后重新验证</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="661" y="340" width="358" height="250" rx="44" fill="#172F43"/>
+    <g transform="translate(840 405)" class="links" stroke-width="4">
+      <path d="M-41 -7 H-22 Q-14 -7 -8 0 L8 15 Q16 22 24 22 H45 M-41 -7 H-22 Q-16 -7 -7 -13 L6 -23 Q15 -30 24 -30 H45" stroke="#9ADDC8"/>
+      <path d="M-40 22 H-20 C2 22 -1 -7 24 -7 H40" stroke="#F3BD64"/>
+      <path d="M31 -15 L41 -7 L31 1" stroke="#F3BD64"/>
+      <g fill="#9ADDC8" stroke="#172F43"><circle cx="-41" cy="-7" r="10"/><circle cx="45" cy="22" r="10"/><circle cx="45" cy="-30" r="10"/></g>
+      <circle cx="-40" cy="22" r="8" fill="#F3BD64"/>
+    </g>
+    <text class="main" x="840" y="490">用 AI 做复杂项目</text>
+    <path d="M719 512 H961" stroke="#658293" stroke-width="1.5"/>
+    <text class="sub" x="840" y="554">可分解 · 可验证 · 可回溯</text>
+  </g>
+</svg>
